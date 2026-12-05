@@ -247,28 +247,6 @@
     return { add, clear: () => { box.textContent = ''; } };
   };
 
-  /* Notifications: the same request in Classic, Notch or Dynamic island */
-  document.querySelectorAll('[data-notify-demo]').forEach((wrap) => {
-    const mon = wrap.querySelector('.monitor');
-    const shape = wrap.querySelector('.nshape');
-    const msg = wrap.querySelector('.nshape .msg');
-    const approve = wrap.querySelector('.nshape .bt .p');
-    const pillText = wrap.querySelector('.nshape .pill span');
-    const pick = [...wrap.querySelectorAll('.seg button')];
-    const setStyle = (s) => { mon.dataset.style = s; pick.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === s))); };
-    pick.forEach((b) => b.addEventListener('click', () => setStyle(b.dataset.style)));
-    const reset = () => { shape.classList.remove('on', 'open'); approve.classList.remove('pressed'); msg.textContent = ''; pillText.textContent = 'Claude Code needs you'; };
-    demo(wrap, async (alive) => {
-      reset(); await wait(500); if (!alive()) return;
-      shape.classList.add('on'); await wait(900); if (!alive()) return;
-      shape.classList.add('open'); await wait(2200); if (!alive()) return;
-      approve.classList.add('pressed'); msg.textContent = 'Sending decision...'; await wait(900); if (!alive()) return;
-      msg.textContent = 'Approved. The terminal continues.'; await wait(1300); if (!alive()) return;
-      shape.classList.remove('open'); pillText.textContent = 'Approved'; await wait(1600); if (!alive()) return;
-      shape.classList.remove('on'); await wait(700);
-    }, () => { shape.classList.add('on', 'open'); msg.textContent = 'Approved. The terminal continues.'; });
-  });
-
   /* Device Lab: an agent in a bound terminal tests the app on a phone */
   document.querySelectorAll('[data-lab-demo]').forEach((wrap) => {
     const log = lines(wrap.querySelector('.log-lines'));
