@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kelvra Mobile - your Bench sessions on your phone</title>
+  <meta name="description" content="Kelvra Mobile pairs with Kelvra Bench using a one-time code. See every session by workspace, read and type to it, and approve requests from the notification." />
+  <meta name="theme-color" content="#1A1918" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <!-- Lucide icons (ISC licence), the same set the app uses -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+      <symbol id="i-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+      <symbol id="i-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav class="nav-links" aria-label="Products">
+        <a href="bench.html">Bench</a>
+        <a href="voice.html">Voice</a>
+        <a href="space.html">Space</a>
+        <a href="ward.html">Ward</a>
+        <a href="mobile.html" aria-current="page">Mobile</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="index.html#download">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line class="l l1" x1="4" y1="7" x2="20" y2="7" /><line class="l l2" x1="4" y1="12" x2="20" y2="12" /><line class="l l3" x1="4" y1="17" x2="20" y2="17" /></svg>
+      </button>
+    </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet">
+    <a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html" aria-current="page">Mobile</a>
+    <a class="btn btn-primary" href="index.html#download">Download for Windows</a>
+  </div>
+
+  <main id="main">
+    <section class="p-hero">
+      <div class="wrap-wide">
+        <div class="crumbs reveal"><img src="assets/brand/kelvra-mark-128.webp" alt="" width="36" height="36" /><a href="index.html">Kelvra</a><span class="sep">/</span><span class="here">Mobile</span></div>
+        <h1 class="display reveal" style="--i:1;max-width:12ch">Your sessions, wherever you are.</h1>
+        <p class="lede reveal" style="--i:2;margin-top:var(--s-6)">Your sessions keep running on the computer. Kelvra Mobile shows them by workspace, opens any one as a chat or a terminal, sends what you type back to it, and lets you approve a request right from the notification.</p>
+        <dl class="glance reveal" style="--i:3">
+          <div><dt>Android</dt><dd>Android 8 and later</dd></div>
+          <div><dt>iPad</dt><dd>iPadOS 26 and later</dd></div>
+          <div><dt>Connects</dt><dd>Same Wi-Fi, USB or Tailscale</dd></div>
+          <div><dt>Pairing</dt><dd>A one-time code from Bench</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-label="App screens">
+      <div class="wrap-wide">
+        <div class="phones">
+          <!-- Pair screen: PairScreen.kt -->
+          <div class="phone reveal" role="img" aria-label="Pair screen: Pair with your Bench, three steps, a Scan pairing code button and a field to paste the pairing link.">
+            <div class="phone-screen">
+              <div class="m-status"><span>9:41</span><span class="cam"></span><span>100%</span></div>
+              <div class="m-body">
+                <div class="m-pair">
+                  <div style="height:24px"></div>
+                  <div>
+                    <div class="m-eyebrow" style="padding:0">Kelvra</div>
+                    <div class="m-display">Pair with your Bench</div>
+                    <p class="copy">Your sessions run on the computer. This phone shows them, and what you type here runs there.</p>
+                  </div>
+                  <div class="m-steps">
+                    <div class="m-step"><b>1</b><span>On the computer, open KELVRA Bench, then Settings, and show the Kelvra app code.</span></div>
+                    <div class="m-step"><b>2</b><span>Scan the code. It works once and expires after a few minutes.</span></div>
+                    <div class="m-step"><b>3</b><span>Keep this phone on the same Wi-Fi as the computer, or on Tailscale.</span></div>
+                  </div>
+                  <div class="m-btn primary"><svg><use href="#i-scan"/></svg>Scan pairing code</div>
+                  <div style="display:grid;gap:8px">
+                    <div class="m-caption">Or paste the pairing link</div>
+                    <div class="m-field"><span class="m-code">kelvra://pair?...</span></div>
+                    <div class="m-btn secondary">Pair</div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-gesture"><span></span></div>
+            </div>
+          </div>
+
+          <!-- Sessions tab: SessionsScreen.kt + BenchApp.kt -->
+          <div class="phone reveal" style="--i:1" role="img" aria-label="Sessions tab: sessions grouped by workspace, each with its agent, model, folder and a Live state, above a bottom bar with Sessions, Review, Agents and Settings.">
+            <div class="phone-screen">
+              <div class="m-status"><span>9:41</span><span class="cam"></span><span>100%</span></div>
+              <div class="m-body">
+                <div class="m-header">
+                  <div>
+                    <div class="m-display">Sessions</div>
+                    <div class="m-conn"><span class="m-dot" style="background:#10B981"></span>Online over Wi-Fi</div>
+                  </div>
+                  <span class="m-icon-action"><svg><use href="#i-plus"/></svg></span>
+                </div>
+                <div class="m-chips">
+                  <span class="m-chip sel">storefront <span class="n">3</span></span>
+                  <span class="m-chip">api <span class="n">2</span></span>
+                  <span class="m-chip"><svg><use href="#i-folder-plus"/></svg>Workspace</span>
+                </div>
+                <div class="m-list">
+                  <div class="m-row"><span class="m-tile"><img src="assets/icons/claude-code.svg" alt="" /></span><div class="m-row-main"><div class="m-row-title">Claude Code <span class="m-pill">opus</span></div><div class="m-meta">storefront</div></div><span class="m-state"><span class="m-dot" style="background:#10B981"></span>Live</span><svg class="m-chev"><use href="#i-right"/></svg></div>
+                  <div class="m-row"><span class="m-tile"><img src="assets/icons/codex.svg" alt="" /></span><div class="m-row-main"><div class="m-row-title">Codex <span class="m-pill">gpt-5</span></div><div class="m-meta">storefront/checkout</div></div><span class="m-state"><span class="m-dot" style="background:#10B981"></span>Live</span><svg class="m-chev"><use href="#i-right"/></svg></div>
+                  <div class="m-row"><span class="m-tile"><img src="assets/icons/antigravity.svg" alt="" /></span><div class="m-row-main"><div class="m-row-title">Antigravity</div><div class="m-meta">storefront/mobile</div></div><span class="m-state"><span class="m-dot" style="background:#EF4444"></span>Stopped</span><svg class="m-chev"><use href="#i-right"/></svg></div>
+                </div>
+              </div>
+              <nav class="m-tabs" aria-hidden="true">
+                <span class="m-tab sel"><svg><use href="#i-terminal"/></svg>Sessions</span>
+                <span class="m-tab"><svg><use href="#i-checks"/></svg>Review</span>
+                <span class="m-tab"><svg><use href="#i-bot"/></svg>Agents</span>
+                <span class="m-tab"><svg><use href="#i-gear"/></svg>Settings</span>
+              </nav>
+              <div class="m-gesture"><span></span></div>
+            </div>
+          </div>
+
+          <!-- Session screen: SessionScreen.kt -->
+          <div class="phone reveal" style="--i:2" role="img" aria-label="Session screen for Claude Code: Chat, Terminal and Preview chips, your message, the agent's reply, a message box and keys for Esc, Ctrl C, Tab and the arrows.">
+            <div class="phone-screen">
+              <div class="m-status" style="background:#1E1E1C"><span>9:41</span><span class="cam"></span><span>100%</span></div>
+              <div class="m-s-head">
+                <span class="back"><svg><use href="#i-left"/></svg></span>
+                <span class="m-tile"><img src="assets/icons/claude-code.svg" alt="" /></span>
+                <div class="ttl">
+                  <div class="m-row-title">Claude Code <span class="m-pill">opus</span></div>
+                  <div class="state"><span class="m-dot" style="background:#60A5FA"></span>Working in storefront</div>
+                </div>
+                <span class="back"><svg><use href="#i-more"/></svg></span>
+              </div>
+              <div class="m-s-chips">
+                <span class="m-chip sel"><svg><use href="#i-chat"/></svg>Chat</span>
+                <span class="m-chip"><svg><use href="#i-terminal"/></svg>Terminal</span>
+                <span class="m-chip"><svg><use href="#i-globe"/></svg>Preview</span>
+              </div>
+              <div class="m-body" style="background:#262624">
+                <div class="m-chat">
+                  <div class="m-you">Add a dark mode toggle to the settings page</div>
+                  <div class="m-agent"><span class="m-tile"><img src="assets/icons/claude-code.svg" alt="" /></span><p>Reading src/settings/SettingsPage.tsx. The theme lives in theme.ts, so I will add a toggle that writes to it and keep the user's choice.</p></div>
+                  <div class="m-agent"><span class="m-tile"><img src="assets/icons/claude-code.svg" alt="" /></span><p>Edited theme.ts (+18 -2). Ran npm test -- settings: 14 passed.</p></div>
+                  <div class="m-working"><span class="m-dot" style="background:#60A5FA;width:6px;height:6px"></span>Claude Code is working</div>
+                </div>
+              </div>
+              <div class="m-composer">
+                <div class="m-compose-row"><div class="m-field">Message Claude Code</div><span class="m-send"><svg><use href="#i-up"/></svg></span></div>
+                <div class="m-keys"><span class="m-key">Esc</span><span class="m-key">Ctrl C</span><span class="m-key">Tab</span><span class="m-key">Enter</span><span class="m-key"><svg><use href="#i-up"/></svg></span><span class="m-key"><svg><use href="#i-down"/></svg></span></div>
+              </div>
+              <div class="m-gesture"><span></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="replica-note">These screens are rebuilt in HTML from the Android app's own layout code, colours and text. Session content is sample text.</p>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="facts-title">
+      <div class="wrap-wide split">
+        <div class="reveal">
+          <p class="eyebrow">What it does</p>
+          <h2 class="title" id="facts-title" style="margin-top:var(--s-4)">The Bench, a tap away.</h2>
+        </div>
+        <dl class="facts reveal" style="--i:1">
+          <div class="fact"><dt>Pair once</dt><dd>In Bench, open Settings, Devices, Kelvra app and scan the code. It works once and expires after a few minutes.</dd></div>
+          <div class="fact"><dt>Talks only to your Bench</dt><dd>The code carries your Bench's certificate fingerprint. The app checks it on every connection before it sends anything.</dd></div>
+          <div class="fact"><dt>Finds the Bench again</dt><dd>If the computer's address changes, the app looks for it on your Wi-Fi and reconnects to the same Bench.</dd></div>
+          <div class="fact"><dt>Chat or terminal</dt><dd>Open a session as a readable chat or as the real terminal, with keys for Esc, Ctrl C, Tab, Enter and the arrows.</dd></div>
+          <div class="fact"><dt>Approve from the notification</dt><dd>When an agent asks for permission, approve or deny it from the notification without opening the app.</dd></div>
+          <div class="fact"><dt>Start new work</dt><dd>Start a session in any workspace with the program, model and first message you choose, or add a workspace.</dd></div>
+          <div class="fact"><dt>iPad screen in Bench</dt><dd>The iPad app can share its screen to the Bench Device Lab, so you see the iPad on your desk.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap-wide">
+        <div class="notes reveal">
+          <h3>Good to know</h3>
+          <ul>
+            <li>The Android and iPad apps are not in the app stores yet.</li>
+            <li>The phone shows what runs on the computer. Sessions keep running on the Bench when the phone is locked or out of range.</li>
+            <li>The phone and the computer need to be on the same Wi-Fi, connected by USB, or both on Tailscale.</li>
+          </ul>
+        </div>
+        <div class="next" style="margin-top:var(--s-16)">
+          <span class="eyebrow">Back to</span>
+          <a href="bench.html">Kelvra Bench <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap-wide footer-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav aria-label="Footer"><a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a><a href="index.html#download">Download</a></nav>
+      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

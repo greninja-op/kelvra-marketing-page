@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kelvra Ward - a second look before you ship</title>
+  <meta name="description" content="Kelvra Ward freezes a revision, runs its checks and browser journeys, shows the evidence, and confirms a repair by running the failed checks again. It never merges or deploys." />
+  <meta name="theme-color" content="#1A1918" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav class="nav-links" aria-label="Products">
+        <a href="bench.html">Bench</a>
+        <a href="voice.html">Voice</a>
+        <a href="space.html">Space</a>
+        <a href="ward.html" aria-current="page">Ward</a>
+        <a href="mobile.html">Mobile</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="index.html#download">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line class="l l1" x1="4" y1="7" x2="20" y2="7" /><line class="l l2" x1="4" y1="12" x2="20" y2="12" /><line class="l l3" x1="4" y1="17" x2="20" y2="17" /></svg>
+      </button>
+    </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet">
+    <a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html" aria-current="page">Ward</a><a href="mobile.html">Mobile</a>
+    <a class="btn btn-primary" href="index.html#download">Download for Windows</a>
+  </div>
+
+  <main id="main">
+    <section class="p-hero">
+      <div class="wrap-wide">
+        <div class="crumbs reveal"><img src="assets/brand/kelvra-mark-128.webp" alt="" width="36" height="36" /><a href="index.html">Kelvra</a><span class="sep">/</span><span class="here">Ward</span></div>
+        <h1 class="display reveal" style="--i:1;max-width:13ch">A second look before you ship.</h1>
+        <p class="lede reveal" style="--i:2;margin-top:var(--s-6)">Agents write a lot of code quickly. Ward freezes the revision you want to ship, runs its checks, shows the evidence for every finding, and confirms a fix by running the checks that failed again. It never merges, signs or deploys for you.</p>
+        <dl class="glance reveal" style="--i:3">
+          <div><dt>Lives in</dt><dd>The Ward mode of Kelvra Bench</dd></div>
+          <div><dt>Checks</dt><dd>Static rules, your tests, app start and browser journeys</dd></div>
+          <div><dt>Evidence</dt><dd>The step that failed, the requests made and a screenshot</dd></div>
+          <div><dt>Repairs</dt><dd>Verified only when the failed checks pass</dd></div>
+        </dl>
+        <div class="hero-stage">
+          <figure class="frame hero-frame" style="margin:0"><img src="assets/shots/ward-review.webp" width="1440" height="900" alt="Ward Review in Bench: workspace, snapshot, revision and checks pickers, a history of reviews, a request to trust the project's commands, and a coverage table of checks that passed, were skipped or were unavailable." fetchpriority="high" /></figure>
+          <p class="caption">Ward in Bench, reviewing the bundled SettingsDemo project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="inside-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">How a review works</p>
+          <h2 class="title" id="inside-title">Frozen, checked, explained, verified.</h2>
+        </div>
+
+        <div class="feature">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">Freeze and trust</p>
+            <h3 style="margin-top:var(--s-3)">Ward reviews a copy that cannot move.</h3>
+            <p>Pick a git revision or the files as they are now. Ward copies them and records a fingerprint, so the review always refers to the same code.</p>
+            <ul>
+              <li>Local copies leave out <code class="inline-code">.env</code> files, keys and secrets, and list what they left out.</li>
+              <li>Ward will not run a project's own commands until you trust that exact list of commands.</li>
+              <li>Secrets in your environment are not passed to the commands it runs.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/ward-review.webp" width="1440" height="900" loading="lazy" alt="Ward asking to trust the commands node --test and node server.mjs before running them." /></figure>
+        </div>
+
+        <div class="feature flip">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">Coverage and findings</p>
+            <h3 style="margin-top:var(--s-3)">Every check, and what happened.</h3>
+            <p>The coverage table lists each check as passed, failed, skipped or unavailable, with the reason. Each finding shows the step that failed, the requests the page made, the expected and actual values, and the line it points to.</p>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/ward-coverage.webp" width="1440" height="1000" loading="lazy" alt="Ward coverage: seven checks passed and two browser journeys failed, followed by a high finding that saved settings do not survive a reload." /></figure>
+        </div>
+
+        <div class="feature">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">Verified repair</p>
+            <h3 style="margin-top:var(--s-3)">A fix counts only when the checks agree.</h3>
+            <p>Choose findings and send them to an editor. The editor works in a separate copy. Ward then runs the failed checks on the patch, and every other check, and marks the repair Verified only if the failures now pass and nothing got worse.</p>
+            <ul>
+              <li>A patch that edits the tests to make them pass stays unverified.</li>
+              <li>You see the diff before anything reaches your branch.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/ward-repair.webp" width="1440" height="1000" loading="lazy" alt="Ward repair marked Verified, with the target journey moving from failed to passed and the diff of server.mjs." /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="gate-title">
+      <div class="wrap-wide split">
+        <div class="reveal">
+          <p class="eyebrow">Release gate</p>
+          <h2 class="title" id="gate-title" style="margin-top:var(--s-4)">Stops a release that should not go out.</h2>
+          <p class="body-2" style="margin-top:var(--s-5);max-width:30em">Ward's release gate looks at a release before it ships. The Releases and Blocked lists in Bench show what passed and what was stopped.</p>
+        </div>
+        <dl class="facts reveal" style="--i:1">
+          <div class="fact"><dt>Leaked keys</dt><dd>A change that contains an API key or a private key is blocked.</dd></div>
+          <div class="fact"><dt>Leftover files</dt><dd>Scratch files, logs and backups in the change are blocked.</dd></div>
+          <div class="fact"><dt>Failing tests</dt><dd>If the test suite fails, the release stops. An override is possible and is written down.</dd></div>
+          <div class="fact"><dt>Look-alike packages</dt><dd>A dependency whose name is one typo away from a popular package is flagged.</dd></div>
+          <div class="fact"><dt>A fingerprint you can check</dt><dd>A release that passes is signed by its hash, so you can check later that the file did not change.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get started</p>
+          <h2 class="title" id="start-title">Run your first review.</h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="step"><div><h4>Open Ward in Bench.</h4><p>Select Ward in the mode switcher. The Services list at the bottom left shows whether Review and the release gate are connected.</p></div></li>
+          <li class="step"><div><h4>Pick what to review.</h4><p>Choose the workspace, a git revision or the local files, and the checks: static only, or tests and browser journeys too.</p></div></li>
+          <li class="step"><div><h4>Start the review and trust the commands.</h4><p>Select Start review. If Ward asks, read the commands it would run and trust them.</p></div></li>
+          <li class="step"><div><h4>Read the coverage and findings.</h4><p>Open a finding to see its evidence, then tick the ones you want fixed.</p></div></li>
+          <li class="step"><div><h4>Fix and verify.</h4><p>Choose an editor and select Fix selected. Ward runs the checks again and shows the result and the diff.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap-wide">
+        <div class="notes reveal">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Ward never merges, signs or deploys on its own.</li>
+            <li>The model reviewer is not connected yet. Reviews use Ward's own checks, and source code is not sent to any model.</li>
+            <li>Checking dependencies for known vulnerabilities needs <code class="inline-code">osv-scanner</code> on the computer. Without it, that check shows as unavailable.</li>
+            <li>Browser journeys need Node and Edge or Chrome.</li>
+          </ul>
+        </div>
+        <div class="next" style="margin-top:var(--s-16)">
+          <span class="eyebrow">Next</span>
+          <a href="mobile.html">Kelvra Mobile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap-wide footer-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav aria-label="Footer"><a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a><a href="index.html#download">Download</a></nav>
+      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

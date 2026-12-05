@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kelvra Space - a map of everything your agents can use</title>
+  <meta name="description" content="Kelvra Space reads your workspaces and builds one searchable map of skills, rules, notes, files and MCP servers, for you in a window and for your agents over MCP." />
+  <meta name="theme-color" content="#1A1918" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav class="nav-links" aria-label="Products">
+        <a href="bench.html">Bench</a>
+        <a href="voice.html">Voice</a>
+        <a href="space.html" aria-current="page">Space</a>
+        <a href="ward.html">Ward</a>
+        <a href="mobile.html">Mobile</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="index.html#download">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line class="l l1" x1="4" y1="7" x2="20" y2="7" /><line class="l l2" x1="4" y1="12" x2="20" y2="12" /><line class="l l3" x1="4" y1="17" x2="20" y2="17" /></svg>
+      </button>
+    </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet">
+    <a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html" aria-current="page">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a>
+    <a class="btn btn-primary" href="index.html#download">Download for Windows</a>
+  </div>
+
+  <main id="main">
+    <section class="p-hero">
+      <div class="wrap-wide">
+        <div class="crumbs reveal"><img src="assets/brand/kelvra-mark-128.webp" alt="" width="36" height="36" /><a href="index.html">Kelvra</a><span class="sep">/</span><span class="here">Space</span></div>
+        <h1 class="display reveal" style="--i:1;max-width:15ch">One map of what your agents can use.</h1>
+        <p class="lede reveal" style="--i:2;margin-top:var(--s-6)">Kelvra Space reads your Bench workspaces and finds the skills, rules, notes, files and MCP servers inside them, and how they link. You search it in a window. Your agents search it over MCP.</p>
+        <dl class="glance reveal" style="--i:3">
+          <div><dt>Reads</dt><dd>Skills, rules, notes, files and MCP configs</dd></div>
+          <div><dt>For you</dt><dd>A graph, a list and search with <kbd>Ctrl</kbd> <kbd>K</kbd></dd></div>
+          <div><dt>For agents</dt><dd>An MCP server with nine tools</dd></div>
+          <div><dt>Stays local</dt><dd>Answers only on this computer</dd></div>
+        </dl>
+        <div class="hero-stage">
+          <figure class="frame hero-frame" style="margin:0"><img src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph: rings of skills, memory notes and files around the Kelvra workspace, with layers and workspaces on the left and a list of skills and Bench sessions on the right." fetchpriority="high" /></figure>
+          <p class="caption">The graph for five workspaces: 442 items and 499 links.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="inside-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">What it does</p>
+          <h2 class="title" id="inside-title">Know what is there before the agent guesses.</h2>
+        </div>
+
+        <div class="feature">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">Graph</p>
+            <h3 style="margin-top:var(--s-3)">Rings you can read at a glance.</h3>
+            <p>Rules sit in the middle, then skills, notes, files and connectors. Links between them come from markdown links, wiki links and file paths in the text.</p>
+            <ul>
+              <li>Turn layers on and off, or show a single workspace.</li>
+              <li>Select an item to see what it links to, one or two steps away.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/space-graph.webp" width="2400" height="1500" loading="lazy" alt="Kelvra Space graph view." /></figure>
+        </div>
+
+        <div class="feature flip">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">List</p>
+            <h3 style="margin-top:var(--s-3)">Every item in a table.</h3>
+            <p>Sort by name, kind, workspace, number of links or last change. Copy a context pack for any item and paste it into an agent.</p>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/space-list.webp" width="2400" height="1500" loading="lazy" alt="Kelvra Space list view with skills, their workspace, link counts and when they changed." /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="agents-title">
+      <div class="wrap-wide split">
+        <div class="reveal">
+          <p class="eyebrow">For your agents</p>
+          <h2 class="title" id="agents-title" style="margin-top:var(--s-4)">The same map, over MCP.</h2>
+          <p class="body-2" style="margin-top:var(--s-5);max-width:30em">Space ships an MCP server. Run its <code class="inline-code">print-config</code> command to get the line to add it to Claude Code or Codex.</p>
+        </div>
+        <dl class="facts reveal" style="--i:1">
+          <div class="fact"><dt>Search</dt><dd>Full-text search across every workspace, with titles ranked first and line numbers in each hit.</dd></div>
+          <div class="fact"><dt>Context packs</dt><dd>An item and the items it links to, trimmed to the token budget you ask for.</dd></div>
+          <div class="fact"><dt>Skills and servers</dt><dd>Lists of the skills and MCP servers your workspaces define.</dd></div>
+          <div class="fact"><dt>Handoff checkpoints</dt><dd>When Bench pauses or hands off a task, it saves a checkpoint here. A fresh terminal in the same workspace can read the latest one and continue.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get started</p>
+          <h2 class="title" id="start-title">How to use it.</h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="step"><div><h4>Start Space with Bench running.</h4><p>Space reads the workspaces you have in Bench and checks for new ones every 30 seconds. You can also give it folders yourself.</p></div></li>
+          <li class="step"><div><h4>Open Space mode in Bench.</h4><p>Select Space in the Bench mode switcher, or open Space in its own window.</p></div></li>
+          <li class="step"><div><h4>Search with <kbd>Ctrl</kbd> <kbd>K</kbd>.</h4><p>Type a name or a phrase. Select a result to see what it links to, then copy its context pack.</p></div></li>
+          <li class="step"><div><h4>Connect your agents.</h4><p>Add the Space MCP server to Claude Code or Codex with the line that <code class="inline-code">print-config</code> prints.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap-wide">
+        <div class="notes reveal">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Search matches words, not meaning. Space does not use embeddings.</li>
+            <li>Space never reads <code class="inline-code">.env</code> files, keys or secret folders, skips build output, and follows your <code class="inline-code">.gitignore</code>. MCP configs keep only variable names.</li>
+            <li>Space answers only on this computer, and only to requests that carry its token.</li>
+          </ul>
+        </div>
+        <div class="next" style="margin-top:var(--s-16)">
+          <span class="eyebrow">Next</span>
+          <a href="ward.html">Kelvra Ward <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap-wide footer-inner">
+      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+      <nav aria-label="Footer"><a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a><a href="index.html#download">Download</a></nav>
+      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
