@@ -217,6 +217,114 @@
     show(0);
   });
 
+  /* ---------------------------------------------------------- live demos */
+  // Each demo is a short script of steps. It plays while it is on screen,
+  // pauses when scrolled away, and shows its last state for reduced motion.
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const demo = (el, script, still) => {
+    if (!el) return;
+    if (reduced.matches || !('IntersectionObserver' in window)) { still(); return; }
+    let run = 0;
+    let onScreen = false;
+    const loop = async () => {
+      const me = ++run;
+      const alive = () => me === run && onScreen;
+      while (alive()) {
+        await script(alive);
+        if (!alive()) break;
+        await wait(1600);
+      }
+    };
+    new IntersectionObserver(([en]) => {
+      const was = onScreen;
+      onScreen = en.isIntersecting;
+      if (onScreen && !was) loop();
+      if (!onScreen) run++;
+    }, { threshold: 0.3 }).observe(el);
+  };
+  const lines = (box) => {
+    const add = (cls, text) => { const p = document.createElement('p'); p.className = cls; p.textContent = text; box.appendChild(p); requestAnimationFrame(() => p.classList.add('in')); while (box.children.length > 13) box.firstElementChild.remove(); };
+    return { add, clear: () => { box.textContent = ''; } };
+  };
+
+  /* Notifications: the same request in Classic, Notch or Dynamic island */
+  document.querySelectorAll('[data-notify-demo]').forEach((wrap) => {
+    const mon = wrap.querySelector('.monitor');
+    const shape = wrap.querySelector('.nshape');
+    const msg = wrap.querySelector('.nshape .msg');
+    const approve = wrap.querySelector('.nshape .bt .p');
+    const pillText = wrap.querySelector('.nshape .pill span');
+    const pick = [...wrap.querySelectorAll('.seg button')];
+    const setStyle = (s) => { mon.dataset.style = s; pick.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === s))); };
+    pick.forEach((b) => b.addEventListener('click', () => setStyle(b.dataset.style)));
+    const reset = () => { shape.classList.remove('on', 'open'); approve.classList.remove('pressed'); msg.textContent = ''; pillText.textContent = 'Claude Code needs you'; };
+    demo(wrap, async (alive) => {
+      reset(); await wait(500); if (!alive()) return;
+      shape.classList.add('on'); await wait(900); if (!alive()) return;
+      shape.classList.add('open'); await wait(2200); if (!alive()) return;
+      approve.classList.add('pressed'); msg.textContent = 'Sending decision...'; await wait(900); if (!alive()) return;
+      msg.textContent = 'Approved. The terminal continues.'; await wait(1300); if (!alive()) return;
+      shape.classList.remove('open'); pillText.textContent = 'Approved'; await wait(1600); if (!alive()) return;
+      shape.classList.remove('on'); await wait(700);
+    }, () => { shape.classList.add('on', 'open'); msg.textContent = 'Approved. The terminal continues.'; });
+  });
+
+  /* Device Lab: an agent in a bound terminal tests the app on a phone */
+  document.querySelectorAll('[data-lab-demo]').forEach((wrap) => {
+    const log = lines(wrap.querySelector('.log-lines'));
+    const a = wrap.querySelector('.scr-a');
+    const b = wrap.querySelector('.scr-b');
+    const tap = wrap.querySelector('.tap');
+    const chipT = wrap.querySelector('[data-chip="terminal"]');
+    const chipC = wrap.querySelector('[data-chip="chat"]');
+    const term = wrap.querySelector('.scr-b .m-termview');
+    const chat = wrap.querySelector('.scr-b .m-chat');
+    const tapAt = async (x, y) => { tap.style.left = `${x}%`; tap.style.top = `${y}%`; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); await wait(380); };
+    const home = () => { a.classList.remove('hide'); b.classList.add('hide'); chipT.classList.remove('sel'); chipC.classList.add('sel'); term.hidden = true; chat.hidden = false; };
+    demo(wrap, async (alive) => {
+      home(); log.clear();
+      log.add('u', 'Check that a session opens and the Terminal tab works on the phone'); await wait(1100); if (!alive()) return;
+      log.add('c', 'adb -s emulator-5554 shell input tap 180 352'); await tapAt(50, 33); if (!alive()) return;
+      a.classList.add('hide'); b.classList.remove('hide'); await wait(900); if (!alive()) return;
+      log.add('say', 'The Claude Code session opened in Chat.'); await wait(900); if (!alive()) return;
+      log.add('c', 'adb -s emulator-5554 shell input tap 172 128'); await tapAt(50, 17.5); if (!alive()) return;
+      chipC.classList.remove('sel'); chipT.classList.add('sel'); chat.hidden = true; term.hidden = false; await wait(900); if (!alive()) return;
+      log.add('c', 'adb -s emulator-5554 exec-out screencap -p > terminal.png'); await wait(1000); if (!alive()) return;
+      log.add('ok', 'Terminal tab shows the live session. Test passed.'); await wait(2200);
+    }, () => { a.classList.add('hide'); b.classList.remove('hide'); chipC.classList.remove('sel'); chipT.classList.add('sel'); chat.hidden = true; term.hidden = false; log.add('ok', 'Terminal tab shows the live session. Test passed.'); });
+  });
+
+  /* Contained browser: an agent fills a form, then signs in with a saved password */
+  document.querySelectorAll('[data-browser-demo]').forEach((wrap) => {
+    const log = lines(wrap.querySelector('.log-lines'));
+    const page = wrap.querySelector('.bw-page');
+    const cur = wrap.querySelector('.cursor');
+    const input = wrap.querySelector('.bw-input');
+    const val = wrap.querySelector('.bw-input .v');
+    const sw = wrap.querySelector('.bw-switch');
+    const save = wrap.querySelector('.bw-save');
+    const toast = wrap.querySelector('.bw-toast');
+    const veil = wrap.querySelector('.bw-veil');
+    const url = wrap.querySelector('.bw-url span');
+    const at = (el) => { const p = page.getBoundingClientRect(); const r = el.getBoundingClientRect(); cur.style.left = `${r.left - p.left + Math.min(r.width * 0.5, 60)}px`; cur.style.top = `${r.top - p.top + r.height * 0.55}px`; };
+    const reset = () => { page.classList.remove('dark'); input.classList.remove('focus'); val.textContent = 'Ada'; sw.classList.remove('on'); toast.classList.remove('in'); veil.classList.remove('in'); url.textContent = 'localhost:5173/settings'; cur.style.left = '78%'; cur.style.top = '80%'; };
+    demo(wrap, async (alive) => {
+      reset(); log.clear();
+      log.add('u', 'Change the display name to Grace, turn on dark mode and save'); await wait(900); if (!alive()) return;
+      log.add('c', 'browser open http://localhost:5173/settings'); await wait(800); if (!alive()) return;
+      at(input); await wait(750); input.classList.add('focus'); log.add('c', 'click "Display name"'); await wait(400); if (!alive()) return;
+      val.textContent = ''; log.add('c', 'type "Grace"');
+      for (const ch of 'Grace') { val.textContent += ch; await wait(110); if (!alive()) return; }
+      await wait(300); at(sw); await wait(750); if (!alive()) return;
+      sw.classList.add('on'); page.classList.add('dark'); input.classList.remove('focus'); log.add('c', 'click "Dark mode"'); await wait(700); if (!alive()) return;
+      at(save); await wait(750); save.classList.add('press'); await wait(140); save.classList.remove('press'); log.add('c', 'click "Save"'); if (!alive()) return;
+      toast.classList.add('in'); await wait(700); log.add('ok', 'Page says "Saved". Reloaded: the name is still Grace.'); await wait(1600); if (!alive()) return;
+      toast.classList.remove('in'); url.textContent = 'localhost:5173/login';
+      log.add('c', 'sign in with the saved "Staging" account'); veil.classList.add('in'); await wait(2600); if (!alive()) return;
+      veil.classList.remove('in'); log.add('ok', 'Signed in. The agent did not see the password.'); await wait(2200);
+    }, () => { page.classList.add('dark'); sw.classList.add('on'); val.textContent = 'Grace'; toast.classList.add('in'); log.add('ok', 'Page says "Saved". Reloaded: the name is still Grace.'); });
+  });
+
   /* ------------------------------------------------------ spotlight cards */
   // The light follows the pointer inside a card and along its border.
   document.querySelectorAll('.spot').forEach((card) => {

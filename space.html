@@ -13,6 +13,14 @@
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav">
     <div class="wrap-wide nav-inner">
@@ -83,22 +91,69 @@
           </div>
           <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/space-list.webp" width="2400" height="1500" loading="lazy" alt="Kelvra Space list view with skills, their workspace, link counts and when they changed." /></figure>
         </div>
+
+        <div class="feature">
+          <div class="feature-copy reveal">
+            <p class="eyebrow">Inside Bench</p>
+            <h3 style="margin-top:var(--s-3)">The same map, one click from your terminals.</h3>
+            <p>Space mode in Bench shows the graph next to your sessions. The side panel lists your skills and the Bench sessions that are open right now.</p>
+            <ul>
+              <li>Widgets for skills, MCP servers, recently changed files and Bench sessions. Remove the ones you do not need.</li>
+              <li>Pick one workspace, or see all of them at once.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal" style="--i:1;margin:0"><img src="assets/shots/bench-space.webp" width="2400" height="1500" loading="lazy" alt="Space mode inside Kelvra Bench: layers and workspaces on the left, the second brain graph in the middle, skills and Bench sessions on the right." /></figure>
+        </div>
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="agents-title">
+    <section class="section band" aria-labelledby="reads-title">
       <div class="wrap-wide split">
         <div class="reveal">
-          <p class="eyebrow">For your agents</p>
-          <h2 class="title" id="agents-title" style="margin-top:var(--s-4)">The same map, over MCP.</h2>
-          <p class="body-2" style="margin-top:var(--s-5);max-width:30em">Space ships an MCP server. Run its <code class="inline-code">print-config</code> command to get the line to add it to Claude Code or Codex.</p>
+          <p class="eyebrow">What Space reads</p>
+          <h2 class="title" id="reads-title" style="margin-top:var(--s-4)">Five kinds of things, and how they connect.</h2>
+          <div class="kinds">
+            <span><i style="background:#F59E0B"></i>Rules</span>
+            <span><i style="background:#60A5FA"></i>Skills</span>
+            <span><i style="background:#A78BFA"></i>Memory</span>
+            <span><i style="background:#8A867E"></i>Files</span>
+            <span><i style="border:1.5px solid #10B981"></i>Connectors</span>
+          </div>
         </div>
         <dl class="facts reveal" style="--i:1">
-          <div class="fact"><dt>Search</dt><dd>Full-text search across every workspace, with titles ranked first and line numbers in each hit.</dd></div>
-          <div class="fact"><dt>Context packs</dt><dd>An item and the items it links to, trimmed to the token budget you ask for.</dd></div>
-          <div class="fact"><dt>Skills and servers</dt><dd>Lists of the skills and MCP servers your workspaces define.</dd></div>
-          <div class="fact"><dt>Handoff checkpoints</dt><dd>When Bench pauses or hands off a task, it saves a checkpoint here. A fresh terminal in the same workspace can read the latest one and continue.</dd></div>
+          <div class="fact"><dt>Rules and skills</dt><dd>Every SKILL.md and rule file in your workspaces, with its title and description.</dd></div>
+          <div class="fact"><dt>Memory</dt><dd>The markdown notes your agents and you keep in the project.</dd></div>
+          <div class="fact"><dt>Connectors</dt><dd>MCP servers your workspaces configure. Space keeps their names, never their secret values.</dd></div>
+          <div class="fact"><dt>Links</dt><dd>Markdown links, wiki links and file paths written in the text. Web links are left out.</dd></div>
+          <div class="fact"><dt>Nested projects</dt><dd>A git repository inside a workspace becomes its own workspace, and is read once.</dd></div>
+          <div class="fact"><dt>Always current</dt><dd>Space watches your folders and updates the map when files change, or when you select Reindex.</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="agents-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">For your agents</p>
+          <h2 class="title" id="agents-title" style="margin-top:var(--s-4)">Nine tools, over MCP.</h2>
+          <p class="lede">Space ships an MCP server. Run its <code class="inline-code">print-config</code> command to get the line that adds it to Claude Code or Codex.</p>
+        </div>
+        <div class="tools-list">
+          <div class="tl spot reveal"><code>space_search</code><p>Search every workspace. Titles rank first, and each hit carries its line numbers.</p></div>
+          <div class="tl spot reveal" style="--i:1"><code>space_context_pack</code><p>An item and what it links to, trimmed to the token budget the agent asks for.</p></div>
+          <div class="tl spot reveal" style="--i:2"><code>space_get_node</code><p>One skill, rule, note or file in full.</p></div>
+          <div class="tl spot reveal"><code>space_neighbors</code><p>What an item links to, and what links to it, one or two steps out.</p></div>
+          <div class="tl spot reveal" style="--i:1"><code>space_list_skills</code><p>Every skill your workspaces define.</p></div>
+          <div class="tl spot reveal" style="--i:2"><code>space_list_mcp_servers</code><p>Every MCP server your workspaces configure, by name.</p></div>
+          <div class="tl spot reveal"><code>space_checkpoint_latest</code><p>The newest handoff checkpoint for the terminal's own workspace.</p></div>
+          <div class="tl spot reveal" style="--i:1"><code>space_checkpoint_list</code><p>Earlier checkpoints for the same workspace.</p></div>
+          <div class="tl spot reveal" style="--i:2"><code>space_status</code><p>Whether the index is ready, and how much it holds.</p></div>
+        </div>
+        <div class="mini-grid" style="margin-top:var(--s-10)">
+          <div class="mini spot reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-history"/></svg></span><div><h4>Handoff checkpoints</h4><p>When Bench pauses or hands off a task, it saves a checkpoint here. A fresh terminal in the same workspace reads the latest one and continues.</p></div></div>
+          <div class="mini spot reveal" style="--i:1"><span class="ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span><div><h4>Search with Ctrl K</h4><p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd>, type a name or a phrase, and open what links to the result.</p></div></div>
+          <div class="mini spot reveal" style="--i:2"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><div><h4>Context packs</h4><p>Copy an item with everything it links to, ready to paste into any agent.</p></div></div>
+        </div>
       </div>
     </section>
 
