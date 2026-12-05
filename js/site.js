@@ -104,64 +104,115 @@
     steps.forEach((s) => io.observe(s));
   });
 
-  /* --------------------------------------------------- hero mode switcher */
-  // Tabs drawn like Bench's own mode switcher. They advance by themselves
-  // while the hero is on screen, show the time left as a line, pause on hover
-  // or focus, and stop for good once the reader picks a tab.
-  document.querySelectorAll('[data-modes]').forEach((wrap) => {
-    const tabs = [...wrap.querySelectorAll('[role="tab"]')];
-    const panel = document.getElementById(wrap.getAttribute('data-modes'));
-    if (!tabs.length || !panel) return;
-    const shots = [...panel.querySelectorAll('img')];
-    const caption = document.querySelector(`[data-caption-for="${panel.id}"]`);
+  /* ------------------------------------------ hero: live mode switcher */
+  // The Chat, Code, Agent, Ward and Space buttons drawn in the screenshot are
+  // clickable. Invisible buttons are placed over them using each screenshot's
+  // own button boxes (data-hot, as fractions of the image), so they line up at
+  // any size, including the cropped phone view. The view also steps through
+  // the modes by itself while on screen, pauses on hover or focus, and stops
+  // once the reader chooses a mode. Swipe left or right works on touch screens.
+  document.querySelectorAll('[data-switch]').forEach((frame) => {
+    const shots = [...frame.querySelectorAll('img[data-mode]')];
+    const hot = frame.querySelector('.hot');
+    const buttons = hot ? [...hot.querySelectorAll('button[data-mode]')] : [];
+    const caption = document.querySelector(`[data-caption-for="${frame.id}"]`);
+    if (!shots.length || !buttons.length) return;
+    const order = shots.map((img) => img.dataset.mode);
     const MS = 6500;
-    wrap.style.setProperty('--mode-ms', `${MS}ms`);
-    let index = 0;
-    let timer = 0;
-    let manual = false;
-    let hovering = false;
-    let visible = false;
+    hot.style.setProperty('--mode-ms', `${MS}ms`);
+    let index = 0, timer = 0, manual = false, hovering = false, visible = false, hinted = false;
 
-    const show = (i, focus) => {
-      index = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, k) => {
-        const on = k === index;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const bar = t.querySelector('.bar');
+    // Where the image is drawn inside the frame (object-fit: cover + object-position).
+    const drawRect = (img) => {
+      const fw = frame.clientWidth, fh = frame.clientHeight;
+      const iw = img.naturalWidth || Number(img.getAttribute('width'));
+      const ih = img.naturalHeight || Number(img.getAttribute('height'));
+      const scale = Math.max(fw / iw, fh / ih);
+      const w = iw * scale, h = ih * scale;
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => (v.endsWith('%') ? parseFloat(v) / 100 : free ? parseFloat(v) / free : 0);
+      return { x: (fw - w) * frac(pos[0] || '50%', fw - w), y: (fh - h) * frac(pos[1] || '0%', fh - h), w, h };
+    };
+    const layout = () => {
+      const img = shots[index];
+      let boxes;
+      try { boxes = JSON.parse(img.dataset.hot); } catch { return; }
+      const r = drawRect(img);
+      buttons.forEach((b, k) => {
+        const box = boxes[k];
+        if (!box) return;
+        b.style.left = `${(r.x + box[0] * r.w).toFixed(1)}px`;
+        b.style.top = `${(r.y + box[1] * r.h).toFixed(1)}px`;
+        b.style.width = `${(box[2] * r.w).toFixed(1)}px`;
+        b.style.height = `${(box[3] * r.h).toFixed(1)}px`;
+      });
+    };
+    const show = (i) => {
+      index = (i + shots.length) % shots.length;
+      const mode = order[index];
+      shots.forEach((img, k) => img.classList.toggle('is-active', k === index));
+      buttons.forEach((b) => {
+        const on = b.dataset.mode === mode;
+        b.setAttribute('aria-pressed', String(on));
+        const bar = b.querySelector('.bar');
         if (bar && on) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
       });
-      shots.forEach((img, k) => img.classList.toggle('is-active', k === index));
-      panel.setAttribute('aria-labelledby', tabs[index].id);
-      if (caption) caption.textContent = tabs[index].dataset.caption || '';
-      if (focus) tabs[index].focus();
+      if (caption) caption.textContent = shots[index].dataset.caption || '';
+      layout();
     };
-    const stop = () => { clearTimeout(timer); timer = 0; wrap.classList.remove('is-playing'); };
+    const stop = () => { clearTimeout(timer); timer = 0; hot.classList.remove('is-playing'); };
     const play = () => {
       stop();
       if (manual || hovering || !visible || reduced.matches || document.hidden) return;
-      wrap.classList.add('is-playing');
+      hot.classList.add('is-playing');
       show(index);
       timer = setTimeout(() => { show(index + 1); play(); }, MS);
     };
+    const choose = (i) => { manual = true; stop(); show(i); };
 
-    tabs.forEach((t, k) => {
-      t.addEventListener('click', () => { manual = true; stop(); show(k); });
-      t.addEventListener('keydown', (e) => {
-        const keys = { ArrowRight: 1, ArrowLeft: -1 };
-        if (e.key in keys) { e.preventDefault(); manual = true; stop(); show(index + keys[e.key], true); }
-        if (e.key === 'Home') { e.preventDefault(); manual = true; stop(); show(0, true); }
-        if (e.key === 'End') { e.preventDefault(); manual = true; stop(); show(tabs.length - 1, true); }
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => choose(order.indexOf(b.dataset.mode)));
+      b.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const k = (buttons.indexOf(b) + step + buttons.length) % buttons.length;
+        buttons[k].focus();
+        choose(order.indexOf(buttons[k].dataset.mode));
       });
     });
-    const zone = wrap.closest('section') || wrap;
-    zone.addEventListener('pointerenter', () => { hovering = true; stop(); });
-    zone.addEventListener('pointerleave', () => { hovering = false; play(); });
-    zone.addEventListener('focusin', () => { hovering = true; stop(); });
-    zone.addEventListener('focusout', () => { hovering = false; play(); });
+
+    // Swipe on touch screens
+    let sx = 0, sy = 0, tracking = false;
+    frame.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; tracking = true; });
+    frame.addEventListener('pointerup', (e) => {
+      if (!tracking) return; tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
+    });
+    frame.addEventListener('pointercancel', () => { tracking = false; });
+
+    frame.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stop(); } });
+    frame.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; play(); } });
+    hot.addEventListener('focusin', () => { hovering = true; stop(); });
+    hot.addEventListener('focusout', () => { hovering = false; play(); });
     document.addEventListener('visibilitychange', play);
+    window.addEventListener('resize', layout);
+    shots.forEach((img) => img.addEventListener('load', () => { if (img.classList.contains('is-active')) layout(); }));
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(frame);
+
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { visible = en.isIntersecting; play(); }, { threshold: 0.35 }).observe(panel);
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting;
+        // The first time the window comes into view, the real buttons glow
+        // twice so it is clear they can be clicked.
+        if (visible && !hinted && !reduced.matches) {
+          hinted = true;
+          hot.classList.add('hinting');
+          setTimeout(() => hot.classList.remove('hinting'), 3400);
+        }
+        play();
+      }, { threshold: 0.35 }).observe(frame);
     }
     show(0);
   });

@@ -836,33 +836,48 @@ kbd {
 .announce .go svg { width: 12px; height: 12px; transition: transform var(--t-normal) var(--ease); }
 .announce:hover .go svg { transform: translateX(2px); }
 
-/* Mode switcher, drawn like Bench's own top bar switcher */
-.modes {
-  display: inline-flex; gap: 2px; padding: 4px;
-  margin: var(--s-12) auto var(--s-4);
-  border: 1px solid var(--line-strong); border-radius: var(--r-md);
-  background: var(--bg-band);
-}
-.modes button {
-  position: relative; overflow: hidden;
-  min-height: 44px; min-width: 72px; padding: 0 16px;
-  border: 0; border-radius: var(--r-sm);
-  background: transparent; color: var(--text-2);
-  font: 500 14px/1 var(--sans);
+/* The mode switcher inside the hero screenshot is live: invisible buttons sit
+   exactly on the real Chat, Code, Agent, Ward and Space buttons in the picture. */
+.hot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.hot button {
+  position: absolute; pointer-events: auto;
+  border: 0; padding: 0; margin: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
   cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  box-shadow: 0 0 0 0 rgba(217, 119, 87, 0);
+  transition: box-shadow var(--t-normal) var(--ease), background-color var(--t-fast) var(--ease);
 }
-.modes button:hover { color: var(--text); }
-.modes button[aria-selected="true"] { background: var(--bg-active); color: var(--text); font-weight: 600; }
-.modes button .bar {
-  position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; border-radius: 2px;
+.hot button::before { /* taller hit area than the drawn button */ content: ""; position: absolute; inset: -10px -2px; }
+.hot button:hover { background: rgba(245, 241, 234, 0.06); box-shadow: 0 0 0 1px rgba(240, 160, 130, 0.55), 0 0 18px 2px rgba(217, 119, 87, 0.25); }
+.hot button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.hot button .bar {
+  position: absolute; left: 14%; right: 14%; bottom: -5px; height: 2px; border-radius: 2px;
   background: var(--coral); transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
 }
-.modes button[aria-selected="true"] .bar { opacity: 1; }
-.modes.is-playing button[aria-selected="true"] .bar { animation: mode-fill var(--mode-ms, 6500ms) linear forwards; }
+.hot button[aria-pressed="true"] .bar { opacity: 1; transform: scaleX(1); }
+.hot.is-playing button[aria-pressed="true"] .bar { animation: mode-fill var(--mode-ms, 6500ms) linear forwards; }
+.hot.hinting button { animation: hot-hint 1600ms var(--ease) 2; }
+@keyframes hot-hint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0); }
+  40% { box-shadow: 0 0 0 1px rgba(240, 160, 130, 0.7), 0 0 22px 4px rgba(217, 119, 87, 0.35); }
+}
 @keyframes mode-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-.mode-caption { min-height: 24px; font-size: 14px; color: var(--text-3); transition: opacity var(--t-normal) var(--ease); }
+.switch-hint {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: var(--s-12) auto var(--s-4);
+  font-size: 14px; color: var(--text-2);
+}
+.switch-hint svg { width: 16px; height: 16px; color: var(--coral-hover); flex: none; }
+.switch-hint b { color: var(--text); font-weight: 600; }
+.switch-hint .hint-touch { display: none; }
+@media (hover: none) {
+  .switch-hint .hint-mouse { display: none; }
+  .switch-hint .hint-touch { display: inline; }
+}
+
+.mode-caption { min-height: 24px; margin-top: var(--s-5); font-size: 14px; color: var(--text-3); }
 
 .stage-x { position: relative; margin-top: var(--s-6); perspective: 1800px; }
 .stage-x::before {
@@ -1048,7 +1063,7 @@ kbd {
 /* Landing page: tablet */
 @media (max-width: 960px) {
   .hero-x { padding-top: calc(var(--nav-h) + var(--s-12)); }
-  .modes { margin-top: var(--s-10); }
+  .switch-hint { margin-top: var(--s-10); }
   .stage-x::before { left: 0; right: 0; }
 
   .logos { padding: var(--s-12) 0 var(--s-16); }
@@ -1080,14 +1095,13 @@ kbd {
   .announce-text { min-width: 0; }
   .announce .go { flex: none; }
 
-  /* five equal tabs that always fit, no sideways scrolling */
-  .modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; margin-top: var(--s-8); }
-  .modes button { min-width: 0; padding: 0 4px; font-size: 13px; }
+  .switch-hint { margin-top: var(--s-8); font-size: 13px; text-align: left; }
   .mode-caption { font-size: 13px; line-height: 1.45; min-height: 38px; padding: 0 4px; }
 
   /* phones show a readable, cropped part of each screen instead of the whole window */
   .frame.swap { aspect-ratio: 1 / 1; }
-  .frame.swap img { object-position: var(--pos, 0 0); }
+  /* keep the window's own switcher in view so it can be tapped */
+  .frame.swap img { object-position: 50% 0; }
   .story-inline { aspect-ratio: 1 / 1; }
   .story-inline img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 0 0); }
   .hero-frame { transform: none !important; }
@@ -1132,7 +1146,6 @@ kbd {
 /* Small phones (320 to 359 px) */
 @media (max-width: 359px) {
   .wrap, .wrap-wide { width: min(100% - 32px, var(--page)); }
-  .modes button { font-size: 12px; }
   .footer-top { grid-template-columns: minmax(0, 1fr); }
   .chip { height: 44px; font-size: 13px; }
 }
