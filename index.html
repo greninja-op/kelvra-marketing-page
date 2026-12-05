@@ -14,6 +14,21 @@
   <link rel="preload" as="image" href="assets/shots/bench-dashboard.webp" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-win" viewBox="0 0 512 512" fill="currentColor"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-rules" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><path d="m10.4 10.4-3.9-3.9"/><path d="m13.6 10.4 3.9-3.9"/><path d="m10.4 13.6-3.9 3.9"/></symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
@@ -48,36 +63,108 @@
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero-x" aria-labelledby="hero-title">
+      <div class="aura" aria-hidden="true"><span class="flare"></span><span class="core"></span></div>
       <div class="wrap-wide">
-        <div class="hero-copy">
-          <p class="eyebrow reveal">Kelvra Bench for Windows</p>
-          <h1 class="display reveal" style="--i:1">Every coding agent you use, in one window.</h1>
-          <p class="lede reveal" style="--i:2">Run Claude Code, Codex, Antigravity and other agent tools side by side. Bench shows which one needs you, keeps your accounts and plan limits in view, and puts every approval in one inbox.</p>
-          <div class="hero-actions reveal" style="--i:3">
-            <a class="btn btn-primary" data-download href="#download">
-              <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></svg>
-              Download for Windows
-            </a>
-            <a class="btn btn-quiet" href="#tour">Take the tour</a>
-          </div>
-          <p class="hero-note reveal" style="--i:4">Windows 10 and 11, 64-bit. Works with the agent tools you are already signed in to.</p>
+        <a class="announce reveal" href="bench.html#chat"><span class="dot"></span>Chat replies come from your own Claude Code or Codex<span class="go">See how <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <h1 class="display reveal" id="hero-title" style="--i:1">Every coding agent you use, in one window.</h1>
+        <p class="lede reveal" style="--i:2">Run Claude Code, Codex, Antigravity and other agent tools side by side. Bench shows which one needs you, keeps your accounts and plan limits in view, and puts every approval in one inbox.</p>
+        <div class="hero-actions reveal" style="--i:3">
+          <a class="btn btn-primary" data-download href="#download"><svg aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
+          <a class="btn btn-quiet" href="#tour">Take the tour</a>
         </div>
-        <div class="hero-stage">
-          <figure class="frame hero-frame" style="margin:0">
-            <img src="assets/shots/bench-dashboard.webp" width="2400" height="1500" alt="Kelvra Bench in Code mode: twelve agent terminals in a grid, grouped by workspace, with the Dashboard listing which agents are waiting for you and which are idle." fetchpriority="high" />
-          </figure>
-          <p class="caption">Kelvra Bench, Code mode, with the Dashboard open. Terminal text is sample content.</p>
+        <p class="hero-note reveal" style="--i:4">Windows 10 and 11, 64-bit. Works with the agent tools you are already signed in to.</p>
+
+        <div class="modes reveal" style="--i:4" role="tablist" aria-label="Bench modes" data-modes="hero-shots">
+          <button type="button" role="tab" id="tab-code" aria-controls="hero-shots" data-caption="Code: agent terminals by workspace, with the Dashboard open. Terminal text is sample content.">Code<span class="bar"></span></button>
+          <button type="button" role="tab" id="tab-chat" aria-controls="hero-shots" data-caption="Chat: a PDF and a Word document the agent made, ready to open or download.">Chat<span class="bar"></span></button>
+          <button type="button" role="tab" id="tab-agent" aria-controls="hero-shots" data-caption="Agent: named agents, each with its own thread.">Agent<span class="bar"></span></button>
+          <button type="button" role="tab" id="tab-ward" aria-controls="hero-shots" data-caption="Ward: a review of the bundled SettingsDemo project.">Ward<span class="bar"></span></button>
+          <button type="button" role="tab" id="tab-space" aria-controls="hero-shots" data-caption="Space: skills, notes and files from five workspaces.">Space<span class="bar"></span></button>
+        </div>
+        <p class="mode-caption" data-caption-for="hero-shots"></p>
+        <div class="stage-x">
+          <div class="frame swap lit hero-frame" id="hero-shots" role="tabpanel" aria-labelledby="tab-code">
+            <img class="is-active" src="assets/shots/bench-dashboard.webp" width="2400" height="1500" alt="Kelvra Bench Code mode: twelve agent terminals grouped by workspace, with the Dashboard listing which agents wait for you." fetchpriority="high" />
+            <img src="assets/shots/bench-chat.webp" width="2400" height="1500" alt="Kelvra Bench Chat with a PDF and a Word document created in the conversation." loading="lazy" />
+            <img src="assets/shots/bench-agent.webp" width="2400" height="1500" alt="Kelvra Bench Agent mode with named agents and an open conversation." loading="lazy" />
+            <img src="assets/shots/ward-review.webp" width="1440" height="900" alt="Ward in Bench: a review with history, a request to trust commands and a coverage table." loading="lazy" />
+            <img src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph of skills, notes and files across five workspaces." loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent tools -->
+    <section class="logos" aria-labelledby="tools-title">
+      <div class="wrap-wide logos-head">
+        <h2 class="subtitle reveal" id="tools-title">Works with the agent tools you already use.</h2>
+        <p class="reveal" style="--i:1">Bench finds <strong>14 agent tools</strong> on your computer. Anything else that runs in a terminal runs in Bench too.</p>
+      </div>
+      <div class="marquee reveal" style="--i:1">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="chip"><span class="mk"><img src="assets/icons/claude-code.svg" alt="" /></span>Claude Code</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/codex.svg" alt="" /></span>Codex</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/antigravity.svg" alt="" /></span>Antigravity</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/gemini.svg" alt="" /></span>Gemini CLI</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/cursor.svg" alt="" /></span>Cursor Agent</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/kiro.png" alt="" /></span>Kiro CLI</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/opencode.svg" alt="" /></span>OpenCode</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="chip"><span class="mk"><img src="assets/icons/claude-code.svg" alt="" /></span>Claude Code</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/codex.svg" alt="" /></span>Codex</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/antigravity.svg" alt="" /></span>Antigravity</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/gemini.svg" alt="" /></span>Gemini CLI</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/cursor.svg" alt="" /></span>Cursor Agent</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/kiro.png" alt="" /></span>Kiro CLI</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/opencode.svg" alt="" /></span>OpenCode</span>
+          </div>
+        </div>
+      </div>
+      <div class="marquee reverse reveal" style="--i:2">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="chip"><span class="mk"><img src="assets/icons/factory-droid.svg" alt="" /></span>Droid</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/deepseek.svg" alt="" /></span>DeepSeek</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/grok.svg" alt="" /></span>Grok</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/kimi.svg" alt="" /></span>Kimi</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/qoder.svg" alt="" /></span>Qoder</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/aider.svg" alt="" /></span>Aider</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/goose.svg" alt="" /></span>Goose</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="chip"><span class="mk"><img src="assets/icons/factory-droid.svg" alt="" /></span>Droid</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/deepseek.svg" alt="" /></span>DeepSeek</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/grok.svg" alt="" /></span>Grok</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/kimi.svg" alt="" /></span>Kimi</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/qoder.svg" alt="" /></span>Qoder</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/aider.svg" alt="" /></span>Aider</span>
+            <span class="chip"><span class="mk"><img src="assets/icons/goose.svg" alt="" /></span>Goose</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="section-tight" style="padding-top:0" aria-label="Bench in numbers">
+      <div class="wrap-wide">
+        <div class="stats reveal">
+          <div class="stat"><b>5</b><span>modes in one window: Chat, Code, Agent, Ward and Space</span></div>
+          <div class="stat"><b>14</b><span>agent tools found on your computer and started for you</span></div>
+          <div class="stat"><b>3</b><span>providers with plan limits in the top bar: Codex, Claude Code, Antigravity</span></div>
+          <div class="stat"><b>1</b><span>inbox for every approval, with a desktop pop-up</span></div>
         </div>
       </div>
     </section>
 
     <!-- Tour -->
-    <section class="section" id="tour" aria-labelledby="tour-title">
+    <section class="section" id="tour" aria-labelledby="tour-title" style="padding-top:var(--s-24)">
       <div class="wrap-wide">
         <div class="section-head reveal">
           <p class="eyebrow">Inside Bench</p>
-          <h2 class="title" id="tour-title">Five ways to work, one window.</h2>
+          <h2 class="title" id="tour-title" style="margin-top:var(--s-4)">From the first terminal to the last diff.</h2>
         </div>
         <div class="story" data-story>
           <div class="story-steps">
@@ -102,13 +189,7 @@
               <div class="story-inline frame"><img src="assets/shots/bench-chat.webp" width="2400" height="1500" loading="lazy" alt="Bench Chat mode showing a PDF and a Word document created in the conversation." /></div>
             </article>
             <article class="story-step">
-              <p class="num">03 Agent</p>
-              <h3>Agents with a name and a memory of the thread.</h3>
-              <p>Give an agent a name, a model and an effort level. Each one keeps its own conversation, so you can come back to it later.</p>
-              <div class="story-inline frame"><img src="assets/shots/bench-agent.webp" width="2400" height="1500" loading="lazy" alt="Bench Agent mode with a list of named agents and a conversation." /></div>
-            </article>
-            <article class="story-step">
-              <p class="num">04 Accounts</p>
+              <p class="num">03 Accounts</p>
               <h3>Many accounts, no new sign-in.</h3>
               <p>Add several Codex, Claude Code or Antigravity accounts. New terminals start on the default, and you can change the default at any time.</p>
               <ul>
@@ -117,97 +198,139 @@
               <div class="story-inline frame"><img src="assets/shots/bench-accounts.webp" width="2400" height="1500" loading="lazy" alt="Bench settings, Agents and Accounts, listing several signed-in accounts." /></div>
             </article>
             <article class="story-step">
-              <p class="num">05 Changes</p>
+              <p class="num">04 Changes</p>
               <h3>See what your agents changed.</h3>
               <p>The Changes panel lists every changed file in the workspace, with the diff beside it. It reads git and never writes.</p>
               <div class="story-inline frame"><img src="assets/shots/bench-changes.webp" width="2400" height="1500" loading="lazy" alt="Bench Changes panel with a list of changed files and a diff." /></div>
             </article>
           </div>
           <div class="story-visual" aria-hidden="true">
-            <div class="frame">
-              <img src="assets/shots/bench-code.webp" width="2400" height="1500" alt="" />
+            <div class="frame lit">
+              <img src="assets/shots/bench-code.webp" width="2400" height="1500" alt="" loading="lazy" />
               <img src="assets/shots/bench-chat.webp" width="2400" height="1500" alt="" loading="lazy" />
-              <img src="assets/shots/bench-agent.webp" width="2400" height="1500" alt="" loading="lazy" />
               <img src="assets/shots/bench-accounts.webp" width="2400" height="1500" alt="" loading="lazy" />
               <img src="assets/shots/bench-changes.webp" width="2400" height="1500" alt="" loading="lazy" />
             </div>
           </div>
         </div>
-        <p class="reveal" style="margin-top:var(--s-8)"><a class="link-arrow" href="bench.html">Everything in Bench <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
       </div>
     </section>
 
-    <!-- Tools -->
-    <section class="section-tight band" aria-labelledby="tools-title">
+    <!-- Around the terminal -->
+    <section class="section band" aria-labelledby="around-title">
       <div class="wrap-wide">
-        <div class="split" style="margin-bottom:var(--s-12)">
-          <div class="reveal">
-            <p class="eyebrow">Agent tools</p>
-            <h2 class="subtitle" id="tools-title" style="margin-top:var(--s-4)">Bring the tools you already have.</h2>
+        <div class="section-head reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s-6);max-width:none">
+          <div style="max-width:760px">
+            <p class="eyebrow">Around the terminal</p>
+            <h2 class="title" id="around-title" style="margin-top:var(--s-4)">The parts you stop noticing, because they work.</h2>
           </div>
-          <p class="body-2 reveal" style="--i:1;max-width:36em">Bench finds these on your computer and starts them in its terminals. Anything else that runs in a terminal runs in Bench too.</p>
+          <a class="link-arrow" href="bench.html">Everything in Bench <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="tools reveal" style="--i:1">
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/claude-code.svg" alt="" /></span>Claude Code</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/codex.svg" alt="" /></span>Codex</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/antigravity.svg" alt="" /></span>Antigravity</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/gemini.svg" alt="" /></span>Gemini CLI</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/cursor.svg" alt="" /></span>Cursor Agent</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/kiro.png" alt="" /></span>Kiro CLI</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/opencode.svg" alt="" /></span>OpenCode</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/factory-droid.svg" alt="" /></span>Droid</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/deepseek.svg" alt="" /></span>DeepSeek</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/grok.svg" alt="" /></span>Grok</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/kimi.svg" alt="" /></span>Kimi</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/qoder.svg" alt="" /></span>Qoder</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/aider.svg" alt="" /></span>Aider</li>
-          <li class="tool"><span class="tool-mark"><img src="assets/icons/goose.svg" alt="" /></span>Goose</li>
-        </ul>
+        <div class="bento">
+          <article class="tile spot reveal" style="grid-column:span 7">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <h3>Phones and emulators next to the code</h3>
+              <p>The Device Lab lists Android phones and emulators, shows a phone's live screen and passes your taps to it.</p>
+            </div>
+            <div class="shot zoom-right"><img src="assets/shots/bench-devices.webp" alt="Bench Virtual devices panel listing Android emulator profiles." loading="lazy" /></div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 5;--i:1">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-graph"/></svg></span>
+              <h3>A map of what your agents can use</h3>
+              <p>Space mode shows the skills, rules, notes and files in every workspace, and how they link.</p>
+            </div>
+            <div class="shot zoom-left"><img src="assets/shots/space-list.webp" alt="Kelvra Space list of skills with their workspace and link counts." loading="lazy" /></div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
+              <h3>One inbox for approvals</h3>
+              <p>Requests from Claude Code and Antigravity terminals arrive in one list, with a desktop pop-up.</p>
+            </div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4;--i:1">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-plug"/></svg></span>
+              <h3>Apps and MCP servers, once</h3>
+              <p>Connect one time, choose which workspaces may use it, and approve anything that posts, sends or changes data.</p>
+            </div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4;--i:2">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+              <h3>Skills that load when needed</h3>
+              <p>Required rules always apply. Other skills load only when a task needs them.</p>
+            </div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <h3>A browser your agents can drive</h3>
+              <p>A local Chrome or Edge window for the agent. While a saved sign-in is filled in, it cannot read the page.</p>
+            </div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4;--i:1">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-rules"/></svg></span>
+              <h3>Rules you can read</h3>
+              <p>See exactly which instructions a terminal receives, and where each one comes from.</p>
+            </div>
+          </article>
+          <article class="tile spot reveal" style="grid-column:span 4;--i:2">
+            <div class="tile-body">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-history"/></svg></span>
+              <h3>Pause and pick up again</h3>
+              <p>Pause or hand off a task and Bench saves a checkpoint, so a fresh terminal can continue it.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Family -->
-    <section class="section" aria-labelledby="family-title">
+    <section class="section" id="family" aria-labelledby="family-title">
       <div class="wrap-wide">
         <div class="section-head reveal">
           <p class="eyebrow">The Kelvra family</p>
-          <h2 class="title" id="family-title">Small tools that make Bench better.</h2>
+          <h2 class="title" id="family-title" style="margin-top:var(--s-4)">Small tools that make Bench better.</h2>
           <p class="lede">Each one runs on the same computer as Bench and shows up inside it. Use the ones you need.</p>
         </div>
         <div class="family">
-          <article class="card span-7 reveal">
+          <article class="card spot span-7 reveal">
             <div class="card-body">
               <div class="card-kicker"><img src="assets/brand/kelvra-voice-128.webp" alt="" width="28" height="28" /><span class="eyebrow">Kelvra Voice</span></div>
               <h3><a class="card-link" href="voice.html">Say it, and it comes out written properly.</a></h3>
               <p>Dictation with live text, a dictionary that learns your terms, and clean-up of filler words and self-corrections.</p>
-              <span class="link-arrow" aria-hidden="true">Learn about Voice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              <span class="link-arrow" aria-hidden="true">Learn about Voice <svg><use href="#i-arrow"/></svg></span>
             </div>
             <div class="card-shot"><img src="assets/shots/voice-style.webp" alt="" loading="lazy" /></div>
           </article>
-          <article class="card span-5 reveal" style="--i:1">
+          <article class="card spot span-5 reveal" style="--i:1">
             <div class="card-body">
               <div class="card-kicker"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span class="eyebrow">Kelvra Space</span></div>
               <h3><a class="card-link" href="space.html">A map of everything your agents can use.</a></h3>
               <p>Skills, rules, notes and files from all your workspaces, searchable by you and by your agents.</p>
-              <span class="link-arrow" aria-hidden="true">Learn about Space <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              <span class="link-arrow" aria-hidden="true">Learn about Space <svg><use href="#i-arrow"/></svg></span>
             </div>
             <div class="card-shot"><img src="assets/shots/space-graph.webp" alt="" loading="lazy" /></div>
           </article>
-          <article class="card span-5 reveal">
+          <article class="card spot span-5 reveal">
             <div class="card-body">
               <div class="card-kicker"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span class="eyebrow">Kelvra Ward</span></div>
               <h3><a class="card-link" href="ward.html">A second look before you ship.</a></h3>
               <p>Ward runs a project's checks on a frozen copy, shows the evidence, and confirms a fix by running the failed checks again.</p>
-              <span class="link-arrow" aria-hidden="true">Learn about Ward <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              <span class="link-arrow" aria-hidden="true">Learn about Ward <svg><use href="#i-arrow"/></svg></span>
             </div>
-            <div class="card-shot"><img src="assets/shots/ward-review.webp" alt="" loading="lazy" /></div>
+            <div class="card-shot"><img src="assets/shots/ward-coverage.webp" alt="" loading="lazy" /></div>
           </article>
-          <article class="card span-7 reveal" style="--i:1">
+          <article class="card spot span-7 reveal" style="--i:1">
             <div class="card-body">
               <div class="card-kicker"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span class="eyebrow">Kelvra Mobile</span></div>
               <h3><a class="card-link" href="mobile.html">Your sessions, on your phone.</a></h3>
               <p>Pair once with a code. See every session by workspace, read and type to it, and approve requests from the notification.</p>
-              <span class="link-arrow" aria-hidden="true">Learn about Mobile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+              <span class="link-arrow" aria-hidden="true">Learn about Mobile <svg><use href="#i-arrow"/></svg></span>
             </div>
             <div class="card-shot" style="background:var(--bg-band);display:flex;justify-content:center;align-items:flex-start;padding-top:28px">
               <div style="width:300px;height:380px;overflow:hidden;border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;background:#262624" aria-hidden="true">
@@ -226,58 +349,80 @@
       </div>
     </section>
 
-    <!-- Facts -->
-    <section class="section band" aria-labelledby="facts-title">
-      <div class="wrap-wide split">
-        <div class="reveal">
-          <p class="eyebrow">How it fits</p>
-          <h2 class="title" id="facts-title" style="margin-top:var(--s-4)">Built around the plans you already pay for.</h2>
-        </div>
-        <dl class="facts reveal" style="--i:1">
-          <div class="fact"><dt>Your sign-ins, not new keys</dt><dd>Chat and Cowork run a real turn of the agent tool you are signed in to. They do not need a separate API key.</dd></div>
-          <div class="fact"><dt>One inbox for approvals</dt><dd>Requests from Claude Code and Antigravity terminals arrive in one list, with a desktop pop-up so you see them when Bench is in the background.</dd></div>
-          <div class="fact"><dt>Apps and MCP servers, once</dt><dd>Connect an app or an MCP server one time and choose which workspaces may use it. Anything that posts, sends or changes data asks you first.</dd></div>
-          <div class="fact"><dt>A browser your agents can use</dt><dd>Bench can open a local Chrome or Edge window for an agent. While a saved sign-in is filled in, the agent cannot read the page.</dd></div>
-          <div class="fact"><dt>Phones and emulators</dt><dd>The Device Lab lists Android phones and emulators, shows a phone's screen, and lets you tap and swipe on it.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Download -->
-    <section class="download" id="download" aria-labelledby="download-title">
-      <div class="wrap-wide download-inner">
-        <div class="reveal">
-          <p class="eyebrow">Download</p>
-          <h2 class="title" id="download-title" style="margin-top:var(--s-4)">Kelvra Bench for Windows.</h2>
-          <div class="download-meta">
-            <span>Windows 10 and 11, 64-bit.</span>
-            <span>Voice, Space and Ward run next to Bench on the same computer.</span>
-            <span>The phone and iPad apps are not published yet.</span>
-          </div>
-        </div>
-        <div class="hero-actions reveal" style="--i:1">
-          <a class="btn btn-primary" data-download href="#download">
-            <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></svg>
-            Download for Windows
-          </a>
+    <!-- Closing -->
+    <section class="closing" id="download" aria-labelledby="download-title">
+      <div class="aura" aria-hidden="true"><span class="flare"></span><span class="core"></span></div>
+      <div class="wrap-wide">
+        <p class="eyebrow reveal">Download</p>
+        <h2 class="display reveal" id="download-title" style="--i:1;margin-top:var(--s-5)">Give your agents one place to work.</h2>
+        <p class="lede reveal" style="--i:2">Install Bench, add a project folder, and start the agent tools you already use.</p>
+        <div class="dl-cards">
+          <article class="dl main spot reveal">
+            <div class="dl-head"><b><svg aria-hidden="true"><use href="#i-win"/></svg>Windows</b><span class="tag on">Available</span></div>
+            <p>Kelvra Bench for Windows 10 and 11, 64-bit.</p>
+            <a class="btn btn-primary" data-download href="#download"><svg aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
+          </article>
+          <article class="dl spot reveal" style="--i:1">
+            <div class="dl-head"><b><img src="assets/brand/kelvra-mark-64.webp" alt="" />Voice, Space, Ward</b><span class="tag">Next to Bench</span></div>
+            <p>They run on the same computer as Bench and show up inside it.</p>
+            <a class="link-arrow" href="#family">Meet the family <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="dl spot reveal" style="--i:2">
+            <div class="dl-head"><b><svg aria-hidden="true"><use href="#i-phone"/></svg>Phone and iPad</b><span class="tag">Not published yet</span></div>
+            <p>Android 8 and later, iPadOS 26 and later. Pair with a one-time code from Bench.</p>
+            <a class="link-arrow" href="mobile.html">See the app <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap-wide footer-inner">
-      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
-      <nav aria-label="Footer">
-        <a href="bench.html">Bench</a>
-        <a href="voice.html">Voice</a>
-        <a href="space.html">Space</a>
-        <a href="ward.html">Ward</a>
-        <a href="mobile.html">Mobile</a>
-        <a href="index.html#download">Download</a>
-      </nav>
-      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    <div class="wrap-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+          <p>Kelvra Bench runs your coding agents side by side on Windows. Voice, Space, Ward and Mobile work around it.</p>
+          <a class="btn btn-primary btn-sm" data-download href="index.html#download"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></svg>Download for Windows</a>
+          <p class="req">Windows 10 and 11, 64-bit.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-products">
+          <h3 id="f-products">Products</h3>
+          <ul>
+            <li><a href="bench.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Bench</a></li>
+            <li><a href="voice.html"><img src="assets/brand/kelvra-voice-128.webp" alt="" />Kelvra Voice</a></li>
+            <li><a href="space.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Space</a></li>
+            <li><a href="ward.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Ward</a></li>
+            <li><a href="mobile.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Mobile</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-bench">
+          <h3 id="f-bench">Inside Bench</h3>
+          <ul>
+            <li><a href="bench.html#code">Code and the Dashboard</a></li>
+            <li><a href="bench.html#chat">Chat and Cowork</a></li>
+            <li><a href="bench.html#agent">Named agents</a></li>
+            <li><a href="bench.html#accounts">Accounts and plan usage</a></li>
+            <li><a href="bench.html#devices">Device Lab</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-start">
+          <h3 id="f-start">Get started</h3>
+          <ul>
+            <li><a href="bench.html#start">Your first Bench session</a></li>
+            <li><a href="voice.html#start">Set up Voice</a></li>
+            <li><a href="space.html#start">Connect Space</a></li>
+            <li><a href="ward.html#start">Run a Ward review</a></li>
+            <li><a href="mobile.html#pair">Pair your phone</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bar">
+        <span>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps; phone screens are rebuilt from the app's own layout code.</span>
+        <a class="to-top" href="#main" data-top>Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
     </div>
+    <span class="footer-word" aria-hidden="true">Kelvra</span>
   </footer>
 
   <script src="js/site.js"></script>

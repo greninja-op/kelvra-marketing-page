@@ -37,6 +37,7 @@
 
   <main id="main">
     <section class="p-hero">
+      <div class="aura" aria-hidden="true"><span class="flare"></span><span class="core"></span></div>
       <div class="wrap-wide">
         <div class="crumbs reveal"><img src="assets/brand/kelvra-mark-128.webp" alt="" width="36" height="36" /><a href="index.html">Kelvra</a><span class="sep">/</span><span class="here">Bench</span></div>
         <h1 class="display reveal" style="--i:1;max-width:14ch">The control room for your coding agents.</h1>
@@ -52,7 +53,7 @@
           <div><dt>Accounts</dt><dd>Several per provider, switch without signing in again</dd></div>
         </dl>
         <div class="hero-stage">
-          <figure class="frame hero-frame" style="margin:0"><img src="assets/shots/bench-code.webp" width="2400" height="1500" alt="Kelvra Bench Code mode with workspaces on the left and a grid of twelve agent terminals." fetchpriority="high" /></figure>
+          <figure class="frame lit hero-frame" style="margin:0"><img src="assets/shots/bench-code.webp" width="2400" height="1500" alt="Kelvra Bench Code mode with workspaces on the left and a grid of twelve agent terminals." fetchpriority="high" /></figure>
           <p class="caption">Code mode. Terminal text is sample content.</p>
         </div>
       </div>
@@ -66,7 +67,7 @@
         </div>
 
         <div class="feature">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="code">
             <p class="eyebrow">Code</p>
             <h3 style="margin-top:var(--s-3)">Terminals, grouped by workspace.</h3>
             <p>Each workspace is a project folder. Start agent terminals in it from presets, then rename, duplicate, restart or recover them.</p>
@@ -80,7 +81,7 @@
         </div>
 
         <div class="feature flip">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="chat">
             <p class="eyebrow">Chat and Cowork</p>
             <h3 style="margin-top:var(--s-3)">Ask once, get real work back.</h3>
             <p>Chat replies are a real turn of your signed-in Claude Code or Codex. Pick the tool, the model and the effort under the message box.</p>
@@ -94,7 +95,7 @@
         </div>
 
         <div class="feature">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="agent">
             <p class="eyebrow">Agent</p>
             <h3 style="margin-top:var(--s-3)">Named agents that keep their thread.</h3>
             <p>Create an agent with a name, a tool, a model and an effort level. Each agent has its own conversation, so you can pick up where you left off.</p>
@@ -103,7 +104,7 @@
         </div>
 
         <div class="feature flip">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="accounts">
             <p class="eyebrow">Accounts and usage</p>
             <h3 style="margin-top:var(--s-3)">Every account, one switch.</h3>
             <p>Add as many Codex, Claude Code and Antigravity accounts as you have. New terminals start on the default account; change it with one click.</p>
@@ -116,7 +117,7 @@
         </div>
 
         <div class="feature">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="changes">
             <p class="eyebrow">Changes, files and tasks</p>
             <h3 style="margin-top:var(--s-3)">Read what changed without leaving the window.</h3>
             <p>The right rail opens panels next to your terminals.</p>
@@ -130,7 +131,7 @@
         </div>
 
         <div class="feature flip">
-          <div class="feature-copy reveal">
+          <div class="feature-copy reveal" id="devices">
             <p class="eyebrow">Device Lab</p>
             <h3 style="margin-top:var(--s-3)">Phones and emulators next to the code.</h3>
             <p>Bench lists connected Android phones and Android emulators, shows a phone's live screen, and passes your taps and swipes to it.</p>
@@ -225,7 +226,7 @@
             <li>Ward and Space modes need Kelvra Ward and Kelvra Space running on the same computer. Without them, Bench shows that they are offline.</li>
           </ul>
         </div>
-        <div class="next" style="margin-top:var(--s-16)">
+        <div class="next" style="margin-top:var(--s-10)">
           <span class="eyebrow">Next</span>
           <a href="voice.html">Kelvra Voice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
@@ -234,11 +235,51 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap-wide footer-inner">
-      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
-      <nav aria-label="Footer"><a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a><a href="index.html#download">Download</a></nav>
-      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    <div class="wrap-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+          <p>Kelvra Bench runs your coding agents side by side on Windows. Voice, Space, Ward and Mobile work around it.</p>
+          <a class="btn btn-primary btn-sm" data-download href="index.html#download"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></svg>Download for Windows</a>
+          <p class="req">Windows 10 and 11, 64-bit.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-products">
+          <h3 id="f-products">Products</h3>
+          <ul>
+            <li><a href="bench.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Bench</a></li>
+            <li><a href="voice.html"><img src="assets/brand/kelvra-voice-128.webp" alt="" />Kelvra Voice</a></li>
+            <li><a href="space.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Space</a></li>
+            <li><a href="ward.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Ward</a></li>
+            <li><a href="mobile.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Mobile</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-bench">
+          <h3 id="f-bench">Inside Bench</h3>
+          <ul>
+            <li><a href="bench.html#code">Code and the Dashboard</a></li>
+            <li><a href="bench.html#chat">Chat and Cowork</a></li>
+            <li><a href="bench.html#agent">Named agents</a></li>
+            <li><a href="bench.html#accounts">Accounts and plan usage</a></li>
+            <li><a href="bench.html#devices">Device Lab</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-start">
+          <h3 id="f-start">Get started</h3>
+          <ul>
+            <li><a href="bench.html#start">Your first Bench session</a></li>
+            <li><a href="voice.html#start">Set up Voice</a></li>
+            <li><a href="space.html#start">Connect Space</a></li>
+            <li><a href="ward.html#start">Run a Ward review</a></li>
+            <li><a href="mobile.html#pair">Pair your phone</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bar">
+        <span>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps; phone screens are rebuilt from the app's own layout code.</span>
+        <a class="to-top" href="#main" data-top>Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
     </div>
+    <span class="footer-word" aria-hidden="true">Kelvra</span>
   </footer>
   <script src="js/site.js"></script>
 </body>

@@ -37,6 +37,7 @@
 
   <main id="main">
     <section class="p-hero">
+      <div class="aura" aria-hidden="true"><span class="flare"></span><span class="core"></span></div>
       <div class="wrap-wide">
         <div class="crumbs reveal"><img src="assets/brand/kelvra-mark-128.webp" alt="" width="36" height="36" /><a href="index.html">Kelvra</a><span class="sep">/</span><span class="here">Space</span></div>
         <h1 class="display reveal" style="--i:1;max-width:15ch">One map of what your agents can use.</h1>
@@ -48,7 +49,7 @@
           <div><dt>Stays local</dt><dd>Answers only on this computer</dd></div>
         </dl>
         <div class="hero-stage">
-          <figure class="frame hero-frame" style="margin:0"><img src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph: rings of skills, memory notes and files around the Kelvra workspace, with layers and workspaces on the left and a list of skills and Bench sessions on the right." fetchpriority="high" /></figure>
+          <figure class="frame lit hero-frame" style="margin:0"><img src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph: rings of skills, memory notes and files around the Kelvra workspace, with layers and workspaces on the left and a list of skills and Bench sessions on the right." fetchpriority="high" /></figure>
           <p class="caption">The graph for five workspaces: 442 items and 499 links.</p>
         </div>
       </div>
@@ -126,7 +127,7 @@
             <li>Space answers only on this computer, and only to requests that carry its token.</li>
           </ul>
         </div>
-        <div class="next" style="margin-top:var(--s-16)">
+        <div class="next" style="margin-top:var(--s-10)">
           <span class="eyebrow">Next</span>
           <a href="ward.html">Kelvra Ward <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
@@ -135,11 +136,51 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap-wide footer-inner">
-      <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
-      <nav aria-label="Footer"><a href="bench.html">Bench</a><a href="voice.html">Voice</a><a href="space.html">Space</a><a href="ward.html">Ward</a><a href="mobile.html">Mobile</a><a href="index.html#download">Download</a></nav>
-      <small>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps. Phone screens are rebuilt from the app's own layout code.</small>
+    <div class="wrap-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Kelvra home"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="28" height="28" /><span>Kelvra</span></a>
+          <p>Kelvra Bench runs your coding agents side by side on Windows. Voice, Space, Ward and Mobile work around it.</p>
+          <a class="btn btn-primary btn-sm" data-download href="index.html#download"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M0 0h242.7v242.6H0zm269.3 0H512v242.6H269.3zM0 269.3h242.7V512H0zm269.3 0H512V512H269.3"/></svg>Download for Windows</a>
+          <p class="req">Windows 10 and 11, 64-bit.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-products">
+          <h3 id="f-products">Products</h3>
+          <ul>
+            <li><a href="bench.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Bench</a></li>
+            <li><a href="voice.html"><img src="assets/brand/kelvra-voice-128.webp" alt="" />Kelvra Voice</a></li>
+            <li><a href="space.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Space</a></li>
+            <li><a href="ward.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Ward</a></li>
+            <li><a href="mobile.html"><img src="assets/brand/kelvra-mark-64.webp" alt="" />Kelvra Mobile</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-bench">
+          <h3 id="f-bench">Inside Bench</h3>
+          <ul>
+            <li><a href="bench.html#code">Code and the Dashboard</a></li>
+            <li><a href="bench.html#chat">Chat and Cowork</a></li>
+            <li><a href="bench.html#agent">Named agents</a></li>
+            <li><a href="bench.html#accounts">Accounts and plan usage</a></li>
+            <li><a href="bench.html#devices">Device Lab</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-start">
+          <h3 id="f-start">Get started</h3>
+          <ul>
+            <li><a href="bench.html#start">Your first Bench session</a></li>
+            <li><a href="voice.html#start">Set up Voice</a></li>
+            <li><a href="space.html#start">Connect Space</a></li>
+            <li><a href="ward.html#start">Run a Ward review</a></li>
+            <li><a href="mobile.html#pair">Pair your phone</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bar">
+        <span>&copy; <span data-year>2026</span> Kelvra. Desktop screens are captured from the apps; phone screens are rebuilt from the app's own layout code.</span>
+        <a class="to-top" href="#main" data-top>Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
     </div>
+    <span class="footer-word" aria-hidden="true">Kelvra</span>
   </footer>
   <script src="js/site.js"></script>
 </body>

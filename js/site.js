@@ -103,4 +103,97 @@
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
     steps.forEach((s) => io.observe(s));
   });
+
+  /* --------------------------------------------------- hero mode switcher */
+  // Tabs drawn like Bench's own mode switcher. They advance by themselves
+  // while the hero is on screen, show the time left as a line, pause on hover
+  // or focus, and stop for good once the reader picks a tab.
+  document.querySelectorAll('[data-modes]').forEach((wrap) => {
+    const tabs = [...wrap.querySelectorAll('[role="tab"]')];
+    const panel = document.getElementById(wrap.getAttribute('data-modes'));
+    if (!tabs.length || !panel) return;
+    const shots = [...panel.querySelectorAll('img')];
+    const caption = document.querySelector(`[data-caption-for="${panel.id}"]`);
+    const MS = 6500;
+    wrap.style.setProperty('--mode-ms', `${MS}ms`);
+    let index = 0;
+    let timer = 0;
+    let manual = false;
+    let hovering = false;
+    let visible = false;
+
+    const show = (i, focus) => {
+      index = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === index;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const bar = t.querySelector('.bar');
+        if (bar && on) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+      shots.forEach((img, k) => img.classList.toggle('is-active', k === index));
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      if (caption) caption.textContent = tabs[index].dataset.caption || '';
+      if (focus) tabs[index].focus();
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; wrap.classList.remove('is-playing'); };
+    const play = () => {
+      stop();
+      if (manual || hovering || !visible || reduced.matches || document.hidden) return;
+      wrap.classList.add('is-playing');
+      show(index);
+      timer = setTimeout(() => { show(index + 1); play(); }, MS);
+    };
+
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => { manual = true; stop(); show(k); });
+      t.addEventListener('keydown', (e) => {
+        const keys = { ArrowRight: 1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); manual = true; stop(); show(index + keys[e.key], true); }
+        if (e.key === 'Home') { e.preventDefault(); manual = true; stop(); show(0, true); }
+        if (e.key === 'End') { e.preventDefault(); manual = true; stop(); show(tabs.length - 1, true); }
+      });
+    });
+    const zone = wrap.closest('section') || wrap;
+    zone.addEventListener('pointerenter', () => { hovering = true; stop(); });
+    zone.addEventListener('pointerleave', () => { hovering = false; play(); });
+    zone.addEventListener('focusin', () => { hovering = true; stop(); });
+    zone.addEventListener('focusout', () => { hovering = false; play(); });
+    document.addEventListener('visibilitychange', play);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; play(); }, { threshold: 0.35 }).observe(panel);
+    }
+    show(0);
+  });
+
+  /* ------------------------------------------------------ spotlight cards */
+  // The light follows the pointer inside a card and along its border.
+  document.querySelectorAll('.spot').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* ------------------------------------------------------- aura parallax */
+  // The light behind the hero drifts a little slower than the page.
+  const auras = [...document.querySelectorAll('.hero-x .aura')];
+  if (auras.length && !reduced.matches) {
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      const y = Math.min(window.scrollY, 1200);
+      auras.forEach((a) => { a.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0)`; a.style.opacity = String(Math.max(0, 1 - y / 900)); });
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  }
+
+  /* --------------------------------------------------------- back to top */
+  document.querySelectorAll('[data-top]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    const skip = document.querySelector('.brand');
+    if (skip) skip.focus({ preventScroll: true });
+  }));
 })();
