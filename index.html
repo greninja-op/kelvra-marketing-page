@@ -66,7 +66,7 @@
     <section class="hero-x" aria-labelledby="hero-title">
       <div class="aura" aria-hidden="true"><span class="flare"></span><span class="core"></span></div>
       <div class="wrap-wide">
-        <a class="announce reveal" href="bench.html#chat"><span class="dot"></span>Chat replies come from your own Claude Code or Codex<span class="go">See how <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="announce reveal" href="bench.html#chat"><span class="dot"></span><span class="announce-text">Chat runs on your own Claude Code or Codex</span><span class="go">See how <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <h1 class="display reveal" id="hero-title" style="--i:1">Every coding agent you use, in one window.</h1>
         <p class="lede reveal" style="--i:2">Run Claude Code, Codex, Antigravity and other agent tools side by side. Bench shows which one needs you, keeps your accounts and plan limits in view, and puts every approval in one inbox.</p>
         <div class="hero-actions reveal" style="--i:3">
@@ -85,11 +85,11 @@
         <p class="mode-caption" data-caption-for="hero-shots"></p>
         <div class="stage-x">
           <div class="frame swap lit hero-frame" id="hero-shots" role="tabpanel" aria-labelledby="tab-code">
-            <img class="is-active" src="assets/shots/bench-dashboard.webp" width="2400" height="1500" alt="Kelvra Bench Code mode: twelve agent terminals grouped by workspace, with the Dashboard listing which agents wait for you." fetchpriority="high" />
-            <img src="assets/shots/bench-chat.webp" width="2400" height="1500" alt="Kelvra Bench Chat with a PDF and a Word document created in the conversation." loading="lazy" />
-            <img src="assets/shots/bench-agent.webp" width="2400" height="1500" alt="Kelvra Bench Agent mode with named agents and an open conversation." loading="lazy" />
-            <img src="assets/shots/ward-review.webp" width="1440" height="900" alt="Ward in Bench: a review with history, a request to trust commands and a coverage table." loading="lazy" />
-            <img src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph of skills, notes and files across five workspaces." loading="lazy" />
+            <img class="is-active" style="--pos:100% 0" src="assets/shots/bench-dashboard.webp" width="2400" height="1500" alt="Kelvra Bench Code mode: twelve agent terminals grouped by workspace, with the Dashboard listing which agents wait for you." fetchpriority="high" />
+            <img style="--pos:55% 0" src="assets/shots/bench-chat.webp" width="2400" height="1500" alt="Kelvra Bench Chat with a PDF and a Word document created in the conversation." loading="lazy" />
+            <img style="--pos:28% 0" src="assets/shots/bench-agent.webp" width="2400" height="1500" alt="Kelvra Bench Agent mode with named agents and an open conversation." loading="lazy" />
+            <img style="--pos:32% 0" src="assets/shots/ward-review.webp" width="1440" height="900" alt="Ward in Bench: a review with history, a request to trust commands and a coverage table." loading="lazy" />
+            <img style="--pos:48% 0" src="assets/shots/space-graph.webp" width="2400" height="1500" alt="Kelvra Space graph of skills, notes and files across five workspaces." loading="lazy" />
           </div>
         </div>
       </div>
@@ -176,7 +176,7 @@
                 <li>The Dashboard sorts terminals into Waiting for you, Working, Done and Idle.</li>
                 <li>Each pane shows which agent is running in it, so its logo and usage follow the agent.</li>
               </ul>
-              <div class="story-inline frame"><img src="assets/shots/bench-code.webp" width="2400" height="1500" loading="lazy" alt="Bench Code mode with a grid of twelve terminals." /></div>
+              <div class="story-inline frame"><img style="--pos:0 0" src="assets/shots/bench-code.webp" width="2400" height="1500" loading="lazy" alt="Bench Code mode with a grid of twelve terminals." /></div>
             </article>
             <article class="story-step">
               <p class="num">02 Chat</p>
@@ -186,7 +186,7 @@
                 <li>Ask for a spreadsheet, a document or a PDF and open, edit or download it in place.</li>
                 <li>Cowork mode lets a lead agent split a job across worker agents and wait for your approval.</li>
               </ul>
-              <div class="story-inline frame"><img src="assets/shots/bench-chat.webp" width="2400" height="1500" loading="lazy" alt="Bench Chat mode showing a PDF and a Word document created in the conversation." /></div>
+              <div class="story-inline frame"><img style="--pos:55% 0" src="assets/shots/bench-chat.webp" width="2400" height="1500" loading="lazy" alt="Bench Chat mode showing a PDF and a Word document created in the conversation." /></div>
             </article>
             <article class="story-step">
               <p class="num">03 Accounts</p>
@@ -195,13 +195,13 @@
               <ul>
                 <li>The top bar shows the five-hour and weekly plan limits for Codex, Claude Code and Antigravity.</li>
               </ul>
-              <div class="story-inline frame"><img src="assets/shots/bench-accounts.webp" width="2400" height="1500" loading="lazy" alt="Bench settings, Agents and Accounts, listing several signed-in accounts." /></div>
+              <div class="story-inline frame"><img style="--pos:62% 0" src="assets/shots/bench-accounts.webp" width="2400" height="1500" loading="lazy" alt="Bench settings, Agents and Accounts, listing several signed-in accounts." /></div>
             </article>
             <article class="story-step">
               <p class="num">04 Changes</p>
               <h3>See what your agents changed.</h3>
               <p>The Changes panel lists every changed file in the workspace, with the diff beside it. It reads git and never writes.</p>
-              <div class="story-inline frame"><img src="assets/shots/bench-changes.webp" width="2400" height="1500" loading="lazy" alt="Bench Changes panel with a list of changed files and a diff." /></div>
+              <div class="story-inline frame"><img style="--pos:100% 0" src="assets/shots/bench-changes.webp" width="2400" height="1500" loading="lazy" alt="Bench Changes panel with a list of changed files and a diff." /></div>
             </article>
           </div>
           <div class="story-visual" aria-hidden="true">
@@ -227,7 +227,7 @@
           <a class="link-arrow" href="bench.html">Everything in Bench <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="bento">
-          <article class="tile spot reveal" style="grid-column:span 7">
+          <article class="tile tile-wide t7 spot reveal">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
               <h3>Phones and emulators next to the code</h3>
@@ -235,7 +235,7 @@
             </div>
             <div class="shot zoom-right"><img src="assets/shots/bench-devices.webp" alt="Bench Virtual devices panel listing Android emulator profiles." loading="lazy" /></div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 5;--i:1">
+          <article class="tile tile-wide t5 spot reveal" style="--i:1">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-graph"/></svg></span>
               <h3>A map of what your agents can use</h3>
@@ -243,42 +243,42 @@
             </div>
             <div class="shot zoom-left"><img src="assets/shots/space-list.webp" alt="Kelvra Space list of skills with their workspace and link counts." loading="lazy" /></div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4">
+          <article class="tile tile-sm spot reveal">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
               <h3>One inbox for approvals</h3>
               <p>Requests from Claude Code and Antigravity terminals arrive in one list, with a desktop pop-up.</p>
             </div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4;--i:1">
+          <article class="tile tile-sm spot reveal" style="--i:1">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-plug"/></svg></span>
               <h3>Apps and MCP servers, once</h3>
               <p>Connect one time, choose which workspaces may use it, and approve anything that posts, sends or changes data.</p>
             </div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4;--i:2">
+          <article class="tile tile-sm spot reveal" style="--i:2">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
               <h3>Skills that load when needed</h3>
               <p>Required rules always apply. Other skills load only when a task needs them.</p>
             </div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4">
+          <article class="tile tile-sm spot reveal">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
               <h3>A browser your agents can drive</h3>
               <p>A local Chrome or Edge window for the agent. While a saved sign-in is filled in, it cannot read the page.</p>
             </div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4;--i:1">
+          <article class="tile tile-sm spot reveal" style="--i:1">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-rules"/></svg></span>
               <h3>Rules you can read</h3>
               <p>See exactly which instructions a terminal receives, and where each one comes from.</p>
             </div>
           </article>
-          <article class="tile spot reveal" style="grid-column:span 4;--i:2">
+          <article class="tile tile-sm spot reveal" style="--i:2">
             <div class="tile-body">
               <span class="ico"><svg aria-hidden="true"><use href="#i-history"/></svg></span>
               <h3>Pause and pick up again</h3>
