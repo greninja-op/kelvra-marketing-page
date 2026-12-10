@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&display=swap" />
   <link rel="stylesheet" href="css/site.css" />
   <link rel="stylesheet" href="css/launch.css" />
+  <link rel="stylesheet" href="css/live.css" />
   <link rel="preload" as="image" href="assets/shots/bench-dashboard.webp" />
 </head>
 <body>
@@ -28,6 +29,13 @@
       <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
       <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><path d="m10.4 10.4-3.9-3.9"/><path d="m13.6 10.4 3.9-3.9"/><path d="m10.4 13.6-3.9 3.9"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 15V9"/><path d="M14 15V9"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
     </defs>
   </svg>
 
@@ -164,6 +172,75 @@
       </div>
     </section>
 
+    <!-- Live session -->
+    <section class="section live" id="live" aria-labelledby="live-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">A session in Bench</p>
+          <h2 class="title" id="live-title" style="margin-top:var(--s-4)">Four agents working. You only step in when one asks.</h2>
+          <p class="lede">Terminals run real commands and stream what happens. Chat types, uses its tools and hands you the file. Switch between Code and Chat at the top of the window.</p>
+        </div>
+        <div class="lv reveal" data-live-demo>
+          <div class="lv-top">
+            <span class="lv-brand"><img src="assets/brand/kelvra-mark-64.webp" alt="" width="16" height="16" />Kelvra Bench</span>
+            <div class="lv-tabs" role="tablist" aria-label="Bench mode in this sample">
+              <button type="button" role="tab" data-view="chat" aria-selected="false" tabindex="-1">Chat</button>
+              <button type="button" role="tab" data-view="code" aria-selected="true">Code</button>
+              <span class="lv-tab-off" aria-hidden="true">Agent</span>
+              <span class="lv-tab-off" aria-hidden="true">Ward</span>
+              <span class="lv-tab-off" aria-hidden="true">Space</span>
+            </div>
+            <div class="lv-meta" aria-hidden="true">
+              <span class="lv-usage"><img src="assets/icons/claude-code.svg" alt="" />5h<span class="lv-usage-bar"><span></span></span>64%</span>
+              <span class="lv-bell"><svg><use href="#i-bell"/></svg><span class="lv-count" data-c="inbox"></span></span>
+            </div>
+          </div>
+
+          <div class="lv-body">
+            <div class="lv-scene lv-code is-on" data-scene="code" role="tabpanel" aria-label="Code: four sample agent terminals">
+              <aside class="lv-side">
+                <p class="lv-side-h">Workspaces</p>
+                <p class="lv-ws">storefront</p>
+                <p class="lv-agent" data-for="a"><span class="dot"></span><img src="assets/icons/claude-code.svg" alt="" />Claude Code</p>
+                <p class="lv-agent" data-for="d"><span class="dot"></span><svg><use href="#i-term"/></svg>PowerShell</p>
+                <p class="lv-ws">api</p>
+                <p class="lv-agent" data-for="b"><span class="dot"></span><img src="assets/icons/antigravity.svg" alt="" />Antigravity</p>
+                <p class="lv-ws">docs</p>
+                <p class="lv-agent" data-for="c"><span class="dot"></span><img src="assets/icons/codex.svg" alt="" />Codex</p>
+                <div class="lv-dash">
+                  <span data-c="wait"><i class="w"></i>Waiting <b>0</b></span>
+                  <span data-c="work"><i class="k"></i>Working <b>0</b></span>
+                  <span data-c="done"><i class="d"></i>Done <b>0</b></span>
+                </div>
+              </aside>
+              <div class="lv-grid">
+                <div class="lv-pane" data-pane="a"><div class="lv-ph"><img src="assets/icons/claude-code.svg" alt="" />Claude Code<span class="lp-state" data-s="idle"><i></i><em>Idle</em></span></div><div class="lv-out"></div></div>
+                <div class="lv-pane" data-pane="b"><div class="lv-ph"><img src="assets/icons/antigravity.svg" alt="" />Antigravity<span class="lp-state" data-s="idle"><i></i><em>Idle</em></span></div><div class="lv-out"></div></div>
+                <div class="lv-pane" data-pane="c"><div class="lv-ph"><img src="assets/icons/codex.svg" alt="" />Codex<span class="lp-state" data-s="idle"><i></i><em>Idle</em></span></div><div class="lv-out"></div></div>
+                <div class="lv-pane" data-pane="d"><div class="lv-ph"><svg><use href="#i-term"/></svg>PowerShell<span class="lp-state" data-s="idle"><i></i><em>Idle</em></span></div><div class="lv-out"></div></div>
+              </div>
+            </div>
+
+            <div class="lv-scene lv-chat" data-scene="chat" role="tabpanel" aria-label="Chat: a sample conversation that produces a PDF">
+              <div class="cm">
+                <div class="cm-thread" data-chat-thread></div>
+                <div class="cm-composer">
+                  <div class="cm-input"><span class="cm-ph">Ask Claude Code anything</span><span class="cm-text-in" data-chat-input></span></div>
+                  <div class="cm-tools">
+                    <span class="cm-chip"><img src="assets/icons/claude-code.svg" alt="" />Claude Code<svg><use href="#i-chev"/></svg></span>
+                    <span class="cm-chip">Opus<svg><use href="#i-chev"/></svg></span>
+                    <span class="cm-chip">High effort<svg><use href="#i-chev"/></svg></span>
+                    <span class="cm-send" data-chat-send><svg><use href="#i-up"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-cap">Sample session with sample projects. Modes, states, approvals and the inbox match Kelvra Bench; the commands and their output are illustrative.</p>
+      </div>
+    </section>
+
     <!-- Tour -->
     <section class="section" id="tour" aria-labelledby="tour-title" style="padding-top:var(--s-24)">
       <div class="wrap-wide">
@@ -288,32 +365,82 @@
         </div>
         <p class="demo-cap">Sample session. The launch pad and states match Kelvra Bench; the terminals are illustrative.</p>
 
-        <div class="lp-grid lp-grid-flip" style="margin-top:var(--s-20)">
-          <div class="lp-side">
-            <article class="lp-point reveal">
-              <p class="eyebrow">Accounts</p>
-              <h3 class="lp-h">When a plan runs out, the next account takes over.</h3>
-              <p>Add several accounts for Claude Code, Codex or Antigravity. With auto-switch on, when the default account reaches its limit, Bench makes the next one the default and tells you.</p>
-            </article>
-            <article class="lp-point reveal" style="--i:1">
-              <h3>What happens to running terminals</h3>
-              <p>Claude Code terminals carry on with the same conversation on the new account. Terminals of other tools keep their account until you restart them, and each one gets a restart notice.</p>
-            </article>
+        <div class="ac-grid" id="accounts">
+          <div class="ac-stage reveal" data-acct-demo aria-hidden="true">
+            <svg class="ac-wire" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ac-glow" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D97757" stop-opacity="0.95"/><stop offset="1" stop-color="#E08567" stop-opacity="0.55"/></linearGradient>
+              </defs>
+              <path class="ac-path old" d="" />
+              <path class="ac-path new" d="" />
+            </svg>
+            <span class="ac-end from" data-s="live"></span>
+            <span class="ac-end to"></span>
+            <span class="ac-pulse"></span>
+
+            <div class="ac-accounts">
+              <p class="ac-group">Claude Code accounts</p>
+              <div class="ac-card active" data-acc="work">
+                <span class="ac-mark"><img src="assets/icons/claude-code.svg" alt="" /></span>
+                <div class="ac-info">
+                  <p class="ac-name">Work<span class="ac-badge">Default</span></p>
+                  <p class="ac-plan">Claude Code, Max plan</p>
+                  <div class="ac-use"><span class="ac-meter"><span></span></span><em>71%</em></div>
+                  <p class="ac-note" data-s="live"><i></i><span>In use by this terminal</span></p>
+                </div>
+              </div>
+              <div class="ac-card" data-acc="personal">
+                <span class="ac-mark"><img src="assets/icons/claude-code.svg" alt="" /></span>
+                <div class="ac-info">
+                  <p class="ac-name">Personal</p>
+                  <p class="ac-plan">Claude Code, Pro plan</p>
+                  <div class="ac-use"><span class="ac-meter"><span></span></span><em>12%</em></div>
+                  <p class="ac-note" data-s="idle"><i></i><span>Ready</span></p>
+                </div>
+              </div>
+              <p class="ac-group">Codex accounts</p>
+              <div class="ac-card quiet">
+                <span class="ac-mark"><img src="assets/icons/codex.svg" alt="" /></span>
+                <div class="ac-info">
+                  <p class="ac-name">Studio</p>
+                  <p class="ac-plan">Codex, Plus plan</p>
+                  <div class="ac-use"><span class="ac-meter"><span style="transform:scaleX(.38)"></span></span><em>38%</em></div>
+                  <p class="ac-note" data-s="idle"><i></i><span>Weekly limit, 7 days left</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-thread">
+              <div class="ac-th-head">
+                <div><b>Flaky checkout test</b><small>storefront, Claude Code terminal</small></div>
+                <span class="ac-pill" data-s="live"><i></i><span data-pill>Work</span></span>
+              </div>
+              <div class="ac-th-body" data-th-body></div>
+              <div class="ac-th-foot"><span>Ask for follow-up changes</span><span class="ac-send"><svg><use href="#i-up"/></svg></span></div>
+            </div>
           </div>
-          <div class="lp-demo lp-acct reveal" data-account-demo aria-hidden="true">
-            <div class="lp-acct-bar">
-              <img src="assets/icons/claude-code.svg" alt="" /><b>Claude Code</b>
-              <span class="lp-meter"><span class="lp-meter-fill" data-a="fill"></span></span>
-              <span class="lp-acct-pct" data-a="pct">82%</span>
+
+          <div class="ac-copy">
+            <p class="eyebrow reveal">Accounts</p>
+            <h3 class="ac-h reveal" style="--i:1">A plan runs out. The conversation keeps going.</h3>
+            <p class="ac-lede reveal" style="--i:2">Add every Claude Code, Codex and Antigravity account you pay for. One is the default for new terminals, and the top bar shows the plan limits of the account in use.</p>
+            <div class="ac-points">
+              <article class="reveal" style="--i:2">
+                <h4>Auto-switch at the limit</h4>
+                <p>When the default account reaches its limit, Bench makes the next account the default and sends a notice that names both accounts and the limit.</p>
+              </article>
+              <article class="reveal" style="--i:3">
+                <h4>Same conversation, new account</h4>
+                <p>Claude Code terminals carry on with the same conversation on the new account. Terminals of other tools keep their account until you restart them, and each gets a restart notice.</p>
+              </article>
+              <article class="reveal" style="--i:4">
+                <h4>No paid route by surprise</h4>
+                <p>If no other account is free, Bench pauses and tells you when the limit resets. It never moves work to a paid route on its own.</p>
+              </article>
             </div>
-            <div class="lp-acct-list">
-              <div class="lp-acct-row" data-a="row-a"><span class="lp-av">A</span><div><b>Account A</b><small>Default</small></div><span class="lp-state" data-s="working"><i></i><em>In use</em></span></div>
-              <div class="lp-acct-row" data-a="row-b"><span class="lp-av">B</span><div><b>Account B</b><small>Ready</small></div><span class="lp-state" data-s="idle"><i></i><em>Waiting</em></span></div>
-            </div>
-            <div class="lp-toast" data-a="toast"><b>Switched to Account B</b><span>Account A reached its five-hour limit. Claude Code terminals continue on Account B.</span></div>
           </div>
         </div>
-        <p class="demo-cap">Sample accounts. The switch follows the rules Kelvra Bench applies today.</p>
+        <p class="demo-cap">Sample accounts and plans. The switch follows the rules Kelvra Bench applies today.</p>
       </div>
     </section>
 
@@ -527,5 +654,6 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/live.js"></script>
 </body>
 </html>

@@ -394,37 +394,6 @@
     }, finish);
   });
 
-  /* Accounts: the default reaches its limit and the next account takes over */
-  document.querySelectorAll('[data-account-demo]').forEach((wrap) => {
-    const q = (k) => wrap.querySelector(`[data-a="${k}"]`);
-    const fill = q('fill'); const pct = q('pct'); const toast = q('toast');
-    const rowA = q('row-a'); const rowB = q('row-b');
-    const set = (row, label, s, stateText) => {
-      row.querySelector('small').textContent = label;
-      const st = row.querySelector('.lp-state'); st.dataset.s = s; st.querySelector('em').textContent = stateText;
-    };
-    const reset = () => {
-      fill.classList.remove('full'); fill.style.transform = 'scaleX(0.82)'; pct.textContent = '82%';
-      rowA.classList.add('default'); rowB.classList.remove('default');
-      set(rowA, 'Default', 'working', 'In use'); set(rowB, 'Ready', 'idle', 'Waiting');
-      toast.classList.remove('in');
-    };
-    const after = () => {
-      fill.classList.add('full'); fill.style.transform = 'scaleX(1)'; pct.textContent = '100%';
-      rowA.classList.remove('default'); rowB.classList.add('default');
-      set(rowA, 'Limit reached', 'idle', 'Resting'); set(rowB, 'Default', 'working', 'In use');
-      toast.classList.add('in');
-    };
-    demo(wrap, async (alive) => {
-      reset();
-      await wait(1000); if (!alive()) return;
-      fill.style.transform = 'scaleX(1)';
-      for (let p = 82; p <= 100; p += 1) { pct.textContent = `${p}%`; await wait(70); if (!alive()) return; }
-      fill.classList.add('full'); await wait(500); if (!alive()) return;
-      after(); await wait(3600);
-    }, after);
-  });
-
   /* ------------------------------------------------------- agent tooltip */
   // Hovering an agent in the rows says how it gets onto the computer. One
   // floating tip is placed outside the rows, so the fade mask never cuts it.
