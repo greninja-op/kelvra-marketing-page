@@ -1,0 +1,33 @@
+<p>This takes about five minutes. You need Bench installed and at least one agent tool, or a network connection so Bench can install one.</p>
+
+<h2>1. Add a project folder</h2>
+<ol class="docs-steps">
+  <li>Open <strong>Code</strong> in the mode switcher at the top.</li>
+  <li>Under <strong>Workspaces</strong>, select the default workspace. It starts as a title with no folders.</li>
+  <li>Select <strong>Add a folder</strong> and choose your project.</li>
+</ol>
+<p>The Launch button reads <strong>Pick a folder</strong> until the workspace has one, because every session runs inside a folder.</p>
+
+<h2>2. Choose your agents</h2>
+<ol class="docs-steps">
+  <li>Pick a <strong>Preset</strong>, or select agents yourself under <strong>Agent</strong>.</li>
+  <li>If an agent you want is under <strong>Not installed yet</strong>, select <strong>Install</strong> on it and wait for the green ring to finish.</li>
+  <li>Set <strong>How many</strong> sessions you want, from 1 to 6.</li>
+  <li>Choose <strong>Isolation</strong>: <strong>Shared checkout</strong> or <strong>New worktree</strong>.</li>
+</ol>
+<p><strong>Will launch</strong> lists exactly what starts. The details are in <a href="launch-pad.html">Launch pad</a>.</p>
+
+<h2>3. Launch</h2>
+<p>Select <strong>Launch</strong>. Each session opens as a terminal in the grid, and its header shows its state.</p>
+
+<h2>4. Give the agents work</h2>
+<p>Type a task into a terminal the same way you would in the agent tool on its own. Each agent works in its folder, or in its own worktree if you chose New worktree.</p>
+
+<h2>5. Answer what needs you</h2>
+<p>When an agent asks a question or wants approval, its terminal shows <span class="k-status blocked">Waiting for you</span>. Requests from Claude Code and Antigravity also arrive in the inbox, the bell in the top bar, with a desktop pop-up. The Dashboard lists the terminals that wait for you first.</p>
+<figure class="shot" data-src="bench-dashboard.webp" data-spots="1950,12,44,48;1655,545,642,128" data-labels="Inbox;Waiting for you" data-alt="Bench with the inbox bell and a terminal that waits for you lit.">
+  <figcaption><b>1</b> The inbox &nbsp; <b>2</b> The terminal that waits for you, at the top of the Dashboard.</figcaption>
+</figure>
+
+<h2>6. Review the changes</h2>
+<p>Open <strong>Changes</strong> in the right rail to see every changed file in the workspace with its diff. See <a href="terminals.html">Terminals and Dashboard</a>.</p>

@@ -1,0 +1,19 @@
+<p>Kelvra Ward gives a project a second look before you ship. It runs the project's checks on a <strong>frozen copy</strong> of the code, shows the evidence for every result, and confirms a fix by running the failed checks again. Reviews appear in <strong>Ward</strong> mode in Bench.</p>
+
+<h2>Run a review</h2>
+<ol class="docs-steps">
+  <li>Open <strong>Ward</strong> in the mode switcher.</li>
+  <li>Start a review of a workspace. Ward copies the project and runs its checks on that copy, so the files your agents are working on are not touched.</li>
+  <li>If the project's checks need commands Ward has not run before, Ward asks you to trust them first, and shows the request in the review.</li>
+  <li>Read the result.</li>
+</ol>
+
+<h2>Read a result</h2>
+<ul>
+  <li>Each check shows what ran and what it found.</li>
+  <li>The coverage table shows which parts of the project the review covered.</li>
+  <li>The history lists earlier reviews of the same project.</li>
+</ul>
+
+<h2>Verified repairs</h2>
+<p>When a check fails, a fix can be made, and Ward runs the failed checks again on a fresh copy. A fix counts as verified only when those checks pass on that copy.</p>

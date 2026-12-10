@@ -1,0 +1,44 @@
+<h2>Terminals</h2>
+<p>Every session is a terminal in the grid, grouped by workspace. Rename, duplicate, restart or recover any terminal from its header. The header shows which agent runs in it, so the logo and usage follow the agent, even when you start one by typing its command.</p>
+
+<h2>States</h2>
+<table>
+  <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><span class="k-status working">Working</span></td><td>The agent is busy.</td></tr>
+    <tr><td><span class="k-status blocked">Waiting for you</span></td><td>The agent asks a question or wants an approval.</td></tr>
+    <tr><td><span class="k-status done">Done</span></td><td>The agent finished its turn.</td></tr>
+    <tr><td><span class="k-status">Idle</span></td><td>Nothing is running.</td></tr>
+  </tbody>
+</table>
+
+<figure class="shot" data-src="bench-dashboard.webp" data-crop="400,70,1240,400" data-spots="555,82,222,42" data-labels="Terminal actions" data-alt="A terminal header with its actions lit: more, browser, expand, new and close.">
+  <figcaption>Each terminal's header holds its actions: more options, its browser, expand, a new terminal beside it, and close.</figcaption>
+</figure>
+
+<h2>Dashboard</h2>
+<p>The Dashboard sorts every terminal into <strong>Waiting for you</strong>, <strong>Working</strong>, <strong>Done</strong> and <strong>Idle</strong>, so the ones that need you come first.</p>
+<figure class="shot" data-src="bench-dashboard.webp" data-crop="1630,70,770,640" data-spots="1655,306,642,92;1655,545,642,128" data-labels="Filter by state;Waiting for you" data-alt="The Dashboard panel with the state filters and a terminal that waits for you lit.">
+  <figcaption><b>1</b> Filter by state &nbsp; <b>2</b> A terminal that is waiting for you. Select it to jump to the terminal.</figcaption>
+</figure>
+
+<h2>Inbox and approvals</h2>
+<p>Approval requests from Claude Code and Antigravity terminals arrive in one inbox, with a desktop pop-up. You can approve once, approve for the session, or deny. Answer in the inbox or in the terminal; the first answer counts and the other is closed.</p>
+<p>Usage notices, such as an account nearing its limit, arrive in the same inbox.</p>
+
+<h2>Changes</h2>
+<p>The Changes panel lists every changed file in the workspace, including renamed and new files, with the diff beside it. It reads Git and never writes.</p>
+<ol class="docs-steps">
+  <li>Select the document icon at the bottom of the right rail.</li>
+  <li>Open the <strong>Changes</strong> tab.</li>
+  <li>Select a file to see its diff below the list.</li>
+</ol>
+<figure class="shot" data-src="bench-changes.webp" data-crop="1510,70,890,620" data-spots="2338,558,52,52;1540,166,170,48;1525,300,790,226" data-labels="Open the panel;Changes tab;Changed files" data-alt="The Artifacts and diffs panel with the rail button, the Changes tab and the changed files lit.">
+  <figcaption><b>1</b> Open the panel &nbsp; <b>2</b> Changes tab &nbsp; <b>3</b> Changed files. Select one to see its diff.</figcaption>
+</figure>
+
+<h2>Task board</h2>
+<p>Each workspace has a task board with To do, In progress, Review and Done. Agents can read it and add tasks through Bench tools; adding or moving tasks waits for your approval.</p>
+
+<h2>Pause and hand off</h2>
+<p>Pause or hand off a task and Bench saves a checkpoint to Kelvra Space, so a fresh terminal can pick it up. If Space is not running, the checkpoint waits in Bench and you can send it again with <strong>Retry</strong>; Space keeps one copy.</p>

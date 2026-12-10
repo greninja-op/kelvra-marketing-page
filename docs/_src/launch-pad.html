@@ -1,0 +1,36 @@
+<p>The launch pad opens in <strong>Code</strong> when you start a new session. It sets where sessions run, which agents start, how many, and how they share the code.</p>
+
+<h2>Start in</h2>
+<p>The workspace and folder the sessions run in. A workspace can be a title that holds several folders. Select <strong>Add a folder</strong> to give it one. Until it has a folder, Launch stays off and reads <strong>Pick a folder</strong>.</p>
+
+<h2>Preset</h2>
+<p>A preset is a saved lineup of agents and a session count.</p>
+<table>
+  <thead><tr><th>Preset</th><th>Sessions</th></tr></thead>
+  <tbody>
+    <tr><td>Solo Orchestrator</td><td>1</td></tr>
+    <tr><td>Dual Pair</td><td>2</td></tr>
+    <tr><td>Quad Swarm</td><td>4</td></tr>
+  </tbody>
+</table>
+<p>Select <strong>New preset</strong> to save the lineup you set up.</p>
+
+<h2>Agent</h2>
+<p>Installed agents can be selected. <strong>Terminal</strong> is always there and opens a plain shell, so any tool that runs in a terminal also runs in Bench.</p>
+<p>Agents that are not installed are listed under <strong>Not installed yet</strong>. While the selected agent is missing, Launch reads <strong>Install to launch</strong>. See <a href="agents.html">Agents and harnesses</a>.</p>
+
+<h2>How many</h2>
+<p>The number of sessions to start, from 1 to 6.</p>
+
+<h2>Isolation</h2>
+<table>
+  <thead><tr><th>Option</th><th>What happens</th><th>Use it when</th></tr></thead>
+  <tbody>
+    <tr><td>Shared checkout</td><td>Every session works in the same folder.</td><td>One agent, or agents that read but do not edit.</td></tr>
+    <tr><td>New worktree</td><td>Each session gets its own Git worktree and branch.</td><td>Several agents editing at the same time.</td></tr>
+  </tbody>
+</table>
+<p>New worktree needs the folder to be a Git repository with at least one commit.</p>
+
+<h2>Will launch</h2>
+<p>Lists every session that will start, with its agent. Select <strong>Launch</strong> to start them all.</p>

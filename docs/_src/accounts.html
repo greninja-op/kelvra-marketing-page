@@ -1,0 +1,38 @@
+<h2>Several accounts</h2>
+<p>Add several accounts for <strong>Codex</strong>, <strong>Claude Code</strong> or <strong>Antigravity</strong> in <strong>Settings</strong>, under <strong>Agents and Accounts</strong>. Each account keeps its own sign-in, and each program renews its own tokens. New terminals start on the account marked <strong>default</strong>; you can change the default at any time.</p>
+<p>Other harnesses use the sign-in or API key they already have on this computer.</p>
+
+<h3>Make an account the default</h3>
+<ol class="docs-steps">
+  <li>Open <strong>Settings</strong> and select <strong>Accounts</strong>.</li>
+  <li>Find the account under its program.</li>
+  <li>Select <strong>Make agent default</strong>. The badge moves to that account.</li>
+</ol>
+<figure class="shot" data-src="bench-accounts.webp" data-crop="0,90,2400,1100" data-spots="20,1050,392,82;1925,588,232,53;1993,478,164,32" data-labels="Accounts;Make agent default;Default account" data-alt="Settings with the Accounts section, a Make agent default button and the Agent default badge lit.">
+  <figcaption><b>1</b> Accounts in Settings &nbsp; <b>2</b> Make agent default &nbsp; <b>3</b> The account that is the default now.</figcaption>
+</figure>
+
+<h2>Plan limits</h2>
+<p>The top bar shows the five-hour and weekly plan limits of the current account for Codex, Claude Code and Antigravity. Bench reads them from each program, and shows nothing it cannot read.</p>
+<figure class="shot" data-src="bench-dashboard.webp" data-crop="1500,0,900,140" data-spots="2160,12,124,48" data-labels="Plan usage" data-alt="The top bar with the plan usage of the current account lit.">
+  <figcaption>The plan usage of the current account, in the top bar.</figcaption>
+</figure>
+
+<h2>Auto-switch</h2>
+<p>Turn on auto-switch for a provider to keep working when a plan runs out. When the default account reaches its limit, Bench makes the next account the default and sends a notice that names both accounts and the limit.</p>
+<p>If no other account is available, Bench pauses and tells you when the limit resets. It does not move work to a paid route on its own.</p>
+
+<h2>What happens to running terminals</h2>
+<table>
+  <thead><tr><th>Harness</th><th>After a switch</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code</td><td>Running terminals carry on with the same conversation on the new account, from their next request.</td></tr>
+    <tr><td>Other harnesses</td><td>Running terminals keep the account they started with until you restart them. Each one gets a restart notice.</td></tr>
+  </tbody>
+</table>
+<p>New terminals always start on the new default.</p>
+
+<h2>Current limits</h2>
+<ul>
+  <li><span class="k-status blocked">In progress</span> Moving running terminals of every harness to the new account without a restart, and continuing their conversation. Today only Claude Code does this.</li>
+</ul>

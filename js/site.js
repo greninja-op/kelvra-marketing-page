@@ -83,6 +83,46 @@
     window.addEventListener('resize', kick);
   }
 
+  /* ------------------------------------------- marquee follows the scroll */
+  // The agent rows drift at their normal speed. Scrolling speeds them up in
+  // proportion to how fast the page moves, and they ease back to normal speed
+  // once scrolling stops. Hover still pauses them (CSS), and reduced motion
+  // keeps them still (CSS turns the animation off, so nothing runs here).
+  const marqueeAnims = () => [...document.querySelectorAll('.marquee-track')]
+    .flatMap((t) => (t.getAnimations ? t.getAnimations() : []));
+  if (!reduced.matches && document.querySelector('.marquee-track') && document.body.getAnimations) {
+    const MAX_BOOST = 6;      // at most 7x the normal speed
+    const PER_PX = 0.09;      // extra speed per pixel scrolled in one frame
+    let anims = marqueeAnims();
+    let lastY = window.scrollY;
+    let rate = 1;
+    let raf = 0;
+    let onScreen = true;
+    const tick = () => {
+      const y = window.scrollY;
+      const speed = Math.abs(y - lastY);
+      lastY = y;
+      const target = 1 + Math.min(MAX_BOOST, speed * PER_PX);
+      // Speed up quickly, slow down gently.
+      rate += (target - rate) * (target > rate ? 0.35 : 0.06);
+      if (Math.abs(rate - 1) < 0.01 && speed === 0) rate = 1;
+      if (!anims.length) anims = marqueeAnims();
+      anims.forEach((a) => { a.playbackRate = rate; });
+      raf = rate === 1 && speed === 0 ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { if (onScreen && !raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', wake, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries.some((en) => en.isIntersecting);
+        // Start measuring from where the page is now, so the jump made while
+        // the rows were off screen does not count as one fast scroll.
+        lastY = window.scrollY;
+        if (!onScreen) { cancelAnimationFrame(raf); raf = 0; rate = 1; anims.forEach((a) => { a.playbackRate = 1; }); }
+      }).observe(document.querySelector('.logos') || document.querySelector('.marquee'));
+    }
+  }
+
   /* --------------------------------------------------------- scroll story */
   // Each text step owns one screenshot. When a step reaches the middle of the
   // screen, its screenshot crossfades in.
@@ -302,6 +342,125 @@
       veil.classList.remove('in'); log.add('ok', 'Signed in. The agent did not see the password.'); await wait(2200);
     }, () => { page.classList.add('dark'); sw.classList.add('on'); val.textContent = 'Grace'; toast.classList.add('in'); log.add('ok', 'Page says "Saved". Reloaded: the name is still Grace.'); });
   });
+
+  /* Launch pad: pick a preset, install a missing agent, launch three sessions */
+  document.querySelectorAll('[data-launch-demo]').forEach((wrap) => {
+    const q = (k) => wrap.querySelector(`[data-lp="${k}"]`);
+    const preset = q('preset');
+    const install = q('install');
+    const pct = q('pct');
+    const ring = install ? install.querySelector('.lp-ring-fill') : null;
+    const added = q('installed');
+    const counts = [...q('count').children];
+    const launch = q('launch');
+    const terms = [...q('terms').children];
+    const C = 43.98;
+    const setPct = (p) => { ring.style.strokeDashoffset = String(C * (1 - p / 100)); pct.textContent = `${Math.round(p)}%`; };
+    const state = (t, s, label) => { const el = t.querySelector('.lp-state'); el.dataset.s = s; el.querySelector('em').textContent = label; };
+    const say = (t, cls, text) => { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; t.querySelector('.lp-term-body').appendChild(p); requestAnimationFrame(() => p.classList.add('in')); };
+    const pickCount = (n) => counts.forEach((c, k) => c.classList.toggle('sel', k === n - 1));
+    const reset = () => {
+      preset.classList.remove('pick');
+      install.classList.remove('busy', 'gone'); install.style.display = ''; pct.textContent = 'Install'; ring.style.strokeDashoffset = String(C);
+      added.classList.remove('in', 'sel');
+      pickCount(1); launch.classList.remove('press');
+      terms.forEach((t) => { t.classList.remove('in'); state(t, 'idle', 'Starting'); [...t.querySelectorAll('.lp-term-body p')].slice(1).forEach((p) => p.remove()); });
+    };
+    const finish = () => {
+      install.style.display = 'none'; added.classList.add('in', 'sel'); pickCount(3);
+      terms.forEach((t) => t.classList.add('in'));
+      say(terms[0], 'ok', 'Tests passed. 4 files changed.'); state(terms[0], 'done', 'Done');
+      say(terms[1], '', 'Wants to edit src/api/orders.ts'); state(terms[1], 'waiting', 'Waiting for you');
+      say(terms[2], '', 'Reading the task'); state(terms[2], 'working', 'Working');
+    };
+    demo(wrap, async (alive) => {
+      reset();
+      await wait(900); if (!alive()) return;
+      preset.classList.add('pick'); await wait(600); preset.classList.remove('pick'); if (!alive()) return;
+      install.classList.add('busy'); setPct(0);
+      for (let p = 0; p <= 100; p += 4) { setPct(p); await wait(70); if (!alive()) return; }
+      await wait(250); install.classList.add('gone'); await wait(280); if (!alive()) return;
+      install.style.display = 'none'; added.classList.add('in', 'sel'); await wait(600); if (!alive()) return;
+      for (const n of [2, 3]) { pickCount(n); await wait(380); if (!alive()) return; }
+      await wait(300); launch.classList.add('press'); await wait(160); launch.classList.remove('press'); if (!alive()) return;
+      for (const t of terms) { t.classList.add('in'); await wait(220); if (!alive()) return; }
+      await wait(500);
+      terms.forEach((t) => { state(t, 'working', 'Working'); say(t, '', 'Reading the task'); });
+      await wait(1500); if (!alive()) return;
+      say(terms[1], '', 'Wants to edit src/api/orders.ts'); state(terms[1], 'waiting', 'Waiting for you');
+      await wait(1300); if (!alive()) return;
+      say(terms[0], 'ok', 'Tests passed. 4 files changed.'); state(terms[0], 'done', 'Done');
+      await wait(3200);
+    }, finish);
+  });
+
+  /* Accounts: the default reaches its limit and the next account takes over */
+  document.querySelectorAll('[data-account-demo]').forEach((wrap) => {
+    const q = (k) => wrap.querySelector(`[data-a="${k}"]`);
+    const fill = q('fill'); const pct = q('pct'); const toast = q('toast');
+    const rowA = q('row-a'); const rowB = q('row-b');
+    const set = (row, label, s, stateText) => {
+      row.querySelector('small').textContent = label;
+      const st = row.querySelector('.lp-state'); st.dataset.s = s; st.querySelector('em').textContent = stateText;
+    };
+    const reset = () => {
+      fill.classList.remove('full'); fill.style.transform = 'scaleX(0.82)'; pct.textContent = '82%';
+      rowA.classList.add('default'); rowB.classList.remove('default');
+      set(rowA, 'Default', 'working', 'In use'); set(rowB, 'Ready', 'idle', 'Waiting');
+      toast.classList.remove('in');
+    };
+    const after = () => {
+      fill.classList.add('full'); fill.style.transform = 'scaleX(1)'; pct.textContent = '100%';
+      rowA.classList.remove('default'); rowB.classList.add('default');
+      set(rowA, 'Limit reached', 'idle', 'Resting'); set(rowB, 'Default', 'working', 'In use');
+      toast.classList.add('in');
+    };
+    demo(wrap, async (alive) => {
+      reset();
+      await wait(1000); if (!alive()) return;
+      fill.style.transform = 'scaleX(1)';
+      for (let p = 82; p <= 100; p += 1) { pct.textContent = `${p}%`; await wait(70); if (!alive()) return; }
+      fill.classList.add('full'); await wait(500); if (!alive()) return;
+      after(); await wait(3600);
+    }, after);
+  });
+
+  /* ------------------------------------------------------- agent tooltip */
+  // Hovering an agent in the rows says how it gets onto the computer. One
+  // floating tip is placed outside the rows, so the fade mask never cuts it.
+  const ONE_CLICK = new Set(['Claude Code', 'Codex', 'Aider', 'OpenCode', 'Gemini CLI']);
+  const chips = [...document.querySelectorAll('.marquee .chip')];
+  if (chips.length) {
+    const tip = document.createElement('div');
+    tip.className = 'k-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.id = 'agent-tip';
+    document.body.appendChild(tip);
+    const text = (name) => (ONE_CLICK.has(name)
+      ? `<b>${name}</b>Installs for your Windows user from the Bench launch pad.`
+      : `<b>${name}</b>Install it from its own site. Bench finds it on your computer and lists it on the launch pad.`);
+    const show = (chip) => {
+      const name = chip.textContent.trim();
+      tip.innerHTML = text(name);
+      const r = chip.getBoundingClientRect();
+      tip.classList.add('in');
+      const w = tip.offsetWidth;
+      const left = Math.min(window.innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2));
+      tip.style.left = `${left}px`;
+      tip.style.top = `${r.bottom + 8}px`;
+    };
+    const hide = () => tip.classList.remove('in');
+    chips.forEach((chip) => {
+      const inCopy = chip.closest('[aria-hidden="true"]');
+      if (!inCopy) { chip.tabIndex = 0; chip.setAttribute('aria-describedby', 'agent-tip'); }
+      chip.addEventListener('pointerenter', () => show(chip));
+      chip.addEventListener('pointerleave', hide);
+      chip.addEventListener('focus', () => show(chip));
+      chip.addEventListener('blur', hide);
+    });
+    window.addEventListener('scroll', hide, { passive: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  }
 
   /* ------------------------------------------------------ spotlight cards */
   // The light follows the pointer inside a card and along its border.

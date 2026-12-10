@@ -1,0 +1,56 @@
+<p>A <strong>harness</strong> is an agent tool that runs in a terminal, such as Claude Code or Codex. Bench finds a harness by looking for its command on your <code>PATH</code>. It only reads the folders on <code>PATH</code>; it does not run anything to check.</p>
+
+<h2>The harnesses Bench knows</h2>
+<table>
+  <thead><tr><th>Harness</th><th>Command</th><th>Install from Bench</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code</td><td><code>claude</code></td><td>Yes</td></tr>
+    <tr><td>Codex</td><td><code>codex</code></td><td>Yes</td></tr>
+    <tr><td>Aider</td><td><code>aider</code></td><td>Yes</td></tr>
+    <tr><td>OpenCode</td><td><code>opencode</code></td><td>Yes, needs Node.js</td></tr>
+    <tr><td>Gemini CLI</td><td><code>gemini</code></td><td>Yes, needs Node.js</td></tr>
+    <tr><td>Antigravity</td><td><code>agy</code></td><td>From its own site</td></tr>
+    <tr><td>Cursor Agent</td><td><code>cursor-agent</code></td><td>From its own site</td></tr>
+    <tr><td>Kiro CLI</td><td><code>kiro-cli</code></td><td>From its own site</td></tr>
+    <tr><td>Factory Droid</td><td><code>droid</code></td><td>From its own site</td></tr>
+    <tr><td>DeepSeek</td><td><code>deepseek</code></td><td>From its own site</td></tr>
+    <tr><td>Grok</td><td><code>grok</code></td><td>From its own site</td></tr>
+    <tr><td>Kimi Code</td><td><code>kimi</code></td><td>From its own site</td></tr>
+    <tr><td>Qoder CLI</td><td><code>qoder</code></td><td>From its own site</td></tr>
+    <tr><td>Goose</td><td><code>goose</code></td><td>From its own site</td></tr>
+  </tbody>
+</table>
+<p>Anything else that runs in a terminal runs in a plain <strong>Terminal</strong> session.</p>
+
+<h2>Install from the launch pad</h2>
+<p>Under <strong>Not installed yet</strong>, select <strong>Install</strong> on a harness. Bench runs the vendor's own install command, for your Windows user only. It never installs for the whole computer and never asks for administrator rights.</p>
+<table>
+  <thead><tr><th>Harness</th><th>Command Bench runs</th><th>Where it installs</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code</td><td><code>irm https://claude.ai/install.ps1 | iex</code></td><td>Your user profile</td></tr>
+    <tr><td>Codex</td><td><code>irm https://chatgpt.com/codex/install.ps1 | iex</code></td><td>Your user profile</td></tr>
+    <tr><td>Aider</td><td><code>irm https://aider.chat/install.ps1 | iex</code></td><td>Your user profile</td></tr>
+    <tr><td>OpenCode</td><td><code>npm install -g @opencode/cli</code></td><td><code>%APPDATA%\npm</code></td></tr>
+    <tr><td>Gemini CLI</td><td><code>npm install -g @google/gemini-cli</code></td><td><code>%APPDATA%\npm</code></td></tr>
+  </tbody>
+</table>
+<p>The commands come from each vendor's own install page. Bench runs them without opening a console window. While one runs, its button shows a green ring with the percentage. When the command appears on <code>PATH</code>, the harness moves into the agent list and can be selected.</p>
+
+<h2>What the button says</h2>
+<table>
+  <thead><tr><th>Button</th><th>Meaning</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Install</td><td>Bench can install this one.</td><td>Select it.</td></tr>
+    <tr><td>Green ring and a percentage</td><td>The installer is running.</td><td>Wait.</td></tr>
+    <tr><td>Retry</td><td>The installer failed. Hover the button to read its last lines.</td><td>Fix the cause, then select Retry.</td></tr>
+    <tr><td>Check again</td><td>The installer finished, but this Bench started before the new command was on <code>PATH</code>.</td><td>Restart Bench.</td></tr>
+    <tr><td>Manual or From its own site</td><td>Bench has no verified install command for it.</td><td>Install it from the vendor's site. Bench finds it afterwards.</td></tr>
+  </tbody>
+</table>
+<p>Retry only appears after a real failure. If an npm install fails at once, Node.js is missing; install it from <a href="https://nodejs.org/">nodejs.org</a> and select Install again.</p>
+
+<h2>Current limits</h2>
+<ul>
+  <li><span class="k-status blocked">In progress</span> The percentage follows the installer's output. Installers that print nothing while they download stay at a low percentage until they finish.</li>
+  <li><span class="k-status blocked">In progress</span> Installing the harnesses marked <strong>From its own site</strong> from Bench. Each one needs a verified Windows install command from its vendor first.</li>
+</ul>

@@ -1,0 +1,34 @@
+<p>Kelvra runs on your computer. This page lists what stays local, what your agents can reach, and how secrets are kept.</p>
+
+<h2>Everything listens locally</h2>
+<p>Bench and Space listen on <code>127.0.0.1</code> only, so other computers on your network cannot reach them. Space refuses any other address, checks that requests come from this computer, and accepts browser requests only from Space itself and the Bench window.</p>
+
+<h2>What Space never reads</h2>
+<ul>
+  <li><code>.env</code> files, keys, certificates and databases.</li>
+  <li>Folders named <code>secrets</code>, <code>.ssh</code> and <code>.aws</code>.</li>
+  <li>Symbolic links and Windows reparse points.</li>
+</ul>
+<p>Before Space stores text, it replaces known key formats and <code>token = "..."</code> style assignments with <code>[redacted]</code>, because stored text can be handed to agents. For MCP servers it keeps only the names of their settings, never the values.</p>
+
+<h2>Passwords and API keys</h2>
+<ul>
+  <li>Saved sign-ins and API keys are stored encrypted with your Windows account, never as plain text.</li>
+  <li>When an agent signs in to a site with a saved password, the page is hidden from the agent while the password is filled in, and the sign-in works only on the exact site it was saved for.</li>
+  <li>Bench does not show a saved secret again after you save it.</li>
+</ul>
+
+<h2>What agents can reach</h2>
+<table>
+  <thead><tr><th>Area</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td>Files</td><td>Bench tools reach only the files inside the session's workspace folder.</td></tr>
+    <tr><td>Writes</td><td>Writing files, adding tasks, opening terminals and any app action that changes data wait for your approval.</td></tr>
+    <tr><td>Apps</td><td>Only the apps granted to that workspace.</td></tr>
+    <tr><td>Browser</td><td>The workspace's own browser profile, never Bench's own pages.</td></tr>
+    <tr><td>Checkpoints</td><td>Only the checkpoints of the terminal's own workspace.</td></tr>
+  </tbody>
+</table>
+
+<h2>Agent tools and their services</h2>
+<p>Your agent tools, such as Claude Code or Codex, send your prompts to their own services under your own accounts, as they do without Bench. Bench does not add a service in between.</p>

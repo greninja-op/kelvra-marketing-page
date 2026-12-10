@@ -1,0 +1,39 @@
+<p>Kelvra Space indexes your workspaces into one graph of <strong>skills, rules, notes, files and MCP servers</strong>. You use it in <strong>Space</strong> mode in Bench, and agents use it through its MCP server.</p>
+
+<h2>Start Space</h2>
+<pre><code>kelvra-space.exe --root "Projects=C:\path\to\your\projects"</code></pre>
+<p>Space listens on <code>http://127.0.0.1:8090</code>, reachable only from this computer. It reads Bench's list of workspaces every 30 seconds, so the folders you add in Bench are indexed without extra setup.</p>
+
+<h2>Choose what it indexes</h2>
+<table>
+  <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>--root &lt;folder&gt;</code></td><td>Adds a folder. Use <code>--root &lt;Name&gt;=&lt;folder&gt;</code> to name it. Repeat for more.</td></tr>
+    <tr><td><code>KELVRA_SPACE_ROOTS</code></td><td>The same, as an environment variable, separated by <code>;</code>.</td></tr>
+    <tr><td><code>--no-bench</code></td><td>Stops Space from reading Bench's workspace list.</td></tr>
+    <tr><td><code>--data-dir</code></td><td>Where Space keeps its index.</td></tr>
+  </tbody>
+</table>
+<p>Git repositories up to three folders inside a root become their own workspaces, so an agent in one project gets that project's results first.</p>
+
+<h3>Leave folders out</h3>
+<p>Space follows <code>.gitignore</code>. A <code>.spaceignore</code> file uses the same rules and applies only to Space; use it for reference copies and old code.</p>
+
+<h2>The Space screen</h2>
+<table>
+  <thead><tr><th>View</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Graph</td><td>Rings around the workspace. From the centre out: rules, skills, notes, files and MCP servers. Click a node to see its links.</td></tr>
+    <tr><td>List</td><td>The same nodes as a table. It is also the keyboard and screen reader view.</td></tr>
+    <tr><td>Inspector</td><td>A node's summary, links and the start of its text. <strong>Copy context pack</strong> copies a bundle for that node, with its token estimate.</td></tr>
+    <tr><td>Search</td><td>Press <code>Ctrl K</code> or <code>/</code> to search every workspace.</td></tr>
+  </tbody>
+</table>
+
+<h2>Limits</h2>
+<ul>
+  <li>Token counts are estimates.</li>
+  <li>Search matches words, not meaning.</li>
+  <li>Files over 4 MB are listed but not read.</li>
+  <li>A change rescans the whole workspace it belongs to.</li>
+</ul>

@@ -1,0 +1,32 @@
+<p>The devices panel lists Android phones and emulators, shows a phone's live screen and passes your taps to it. Agents in a bound terminal can use the same device to test an app.</p>
+
+<h2>Connect an Android phone over USB</h2>
+<ol class="docs-steps">
+  <li>On the phone, open <strong>Settings</strong>, then <strong>System</strong>, then <strong>Developer options</strong>, and turn on <strong>USB debugging</strong>.</li>
+  <li>Connect the cable. In the notification, change the USB mode from charging to <strong>File transfer</strong>.</li>
+  <li>On the phone, allow USB debugging from this computer and select <strong>Always allow</strong>.</li>
+  <li>The phone appears in the devices panel within a few seconds.</li>
+</ol>
+
+<h2>Wireless</h2>
+<p>A phone on the same Wi-Fi network can connect over wireless debugging. The devices panel shows USB and wireless connections separately.</p>
+
+<h2>Emulators</h2>
+<ol class="docs-steps">
+  <li>Select the virtual devices icon in the right rail.</li>
+  <li>Search for a phone or tablet, or pick one from the list.</li>
+  <li>Select <strong>Start</strong>. It appears under <strong>Running and recent</strong>.</li>
+</ol>
+<figure class="shot" data-src="bench-devices.webp" data-crop="1630,70,770,700" data-spots="2338,358,52,52;1680,232,592,28;2173,290,85,48" data-labels="Virtual devices;Search;Start" data-alt="The Virtual devices panel with the rail button, the search and a Start button lit.">
+  <figcaption><b>1</b> Virtual devices &nbsp; <b>2</b> Search &nbsp; <b>3</b> Start. The heading says how many more this computer has room for.</figcaption>
+</figure>
+<p>Bench creates and starts Android emulators from the Android SDK on your computer. It needs:</p>
+<ul>
+  <li>The <strong>emulator</strong> SDK package.</li>
+  <li>The SDK <strong>command-line tools</strong>.</li>
+  <li>An Android <strong>system image</strong> for this computer. Bench prefers the newest Google APIs image.</li>
+</ul>
+<p>If a part is missing, Bench names it. Before it starts an emulator, Bench checks that there is enough free memory, disk space and CPU. Emulators Bench starts run without a window, and you see them in the devices panel.</p>
+
+<h2>iPad and iPhone</h2>
+<p>Bench reaches Apple devices through Apple's Mobile Device Service, which comes with the Apple Devices app for Windows.</p>

@@ -1,0 +1,22 @@
+<p>Agents reach Space through its MCP server, <code>kelvra-space-mcp</code>. It talks to the Space server on this computer.</p>
+
+<h2>Connect an agent</h2>
+<pre><code>kelvra-space-mcp.exe print-config</code></pre>
+<p>This prints the lines to add Space to Claude Code and Codex, and a JSON block for other MCP clients. Copy the line for your agent and run it.</p>
+
+<h2>Tools</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>space_status</code></td><td>Workspaces, counts and indexing state. Call this first.</td></tr>
+    <tr><td><code>space_search</code></td><td>Find skills, rules, notes and files by text.</td></tr>
+    <tr><td><code>space_context_pack</code></td><td>Bundle the material for a task, trimmed to a token budget.</td></tr>
+    <tr><td><code>space_get_node</code></td><td>One node: summary, links and the start of its text.</td></tr>
+    <tr><td><code>space_neighbors</code></td><td>What a node links to and what links to it.</td></tr>
+    <tr><td><code>space_list_skills</code></td><td>Every <code>SKILL.md</code> with its description.</td></tr>
+    <tr><td><code>space_list_mcp_servers</code></td><td>Configured MCP servers and the names of the settings they need.</td></tr>
+  </tbody>
+</table>
+
+<h2>Checkpoints</h2>
+<p>When a terminal started by Bench uses Space, checkpoint tools read and save checkpoints for that terminal's own workspace only. A terminal cannot read another workspace's checkpoints.</p>

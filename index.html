@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&display=swap" />
   <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/launch.css" />
   <link rel="preload" as="image" href="assets/shots/bench-dashboard.webp" />
 </head>
 <body>
@@ -44,6 +45,7 @@
         <a href="space.html">Space</a>
         <a href="ward.html">Ward</a>
         <a href="mobile.html">Mobile</a>
+        <a href="docs/index.html">Docs</a>
       </nav>
       <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
@@ -59,6 +61,7 @@
     <a href="space.html">Space</a>
     <a href="ward.html">Ward</a>
     <a href="mobile.html">Mobile</a>
+    <a href="docs/index.html">Docs</a>
     <a class="btn btn-primary" href="#download">Download for Windows</a>
   </div>
 
@@ -215,6 +218,102 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Launch pad -->
+    <section class="section" id="launch" aria-labelledby="launch-title">
+      <div class="wrap-wide">
+        <div class="section-head reveal">
+          <p class="eyebrow">Launch pad</p>
+          <h2 class="title" id="launch-title" style="margin-top:var(--s-4)">Pick your agents, then press Launch.</h2>
+          <p class="lede">Choose a preset or build your own lineup, set how many sessions, and decide whether they share a checkout or get a Git worktree each. A missing agent tool installs from the same screen.</p>
+        </div>
+        <div class="lp-grid">
+          <div class="lp-demo reveal" data-launch-demo aria-hidden="true">
+            <div class="lp-pad">
+              <p class="lp-label">Preset</p>
+              <div class="lp-row">
+                <span class="lp-opt">Solo Orchestrator <b>1</b></span>
+                <span class="lp-opt" data-lp="preset">Dual Pair <b>2</b></span>
+                <span class="lp-opt">Quad Swarm <b>4</b></span>
+              </div>
+              <p class="lp-label">Agent</p>
+              <div class="lp-row" data-lp="agents">
+                <span class="lp-opt sel"><img src="assets/icons/claude-code.svg" alt="" />Claude Code</span>
+                <span class="lp-opt lp-new" data-lp="installed"><img src="assets/icons/codex.svg" alt="" />Codex</span>
+              </div>
+              <div class="lp-missing">
+                <p class="lp-label">Not installed yet</p>
+                <div class="lp-row">
+                  <span class="lp-opt lp-install" data-lp="install"><img src="assets/icons/codex.svg" alt="" />Codex
+                    <span class="lp-act"><svg class="lp-ring" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><circle class="lp-ring-fill" cx="9" cy="9" r="7"/></svg><span data-lp="pct">Install</span></span>
+                  </span>
+                  <span class="lp-opt lp-install"><img src="assets/icons/aider.svg" alt="" />Aider<span class="lp-act">Install</span></span>
+                  <span class="lp-opt lp-install lp-manual"><img src="assets/icons/goose.svg" alt="" />Goose<span class="lp-act">From its site</span></span>
+                </div>
+              </div>
+              <div class="lp-split">
+                <div>
+                  <p class="lp-label">How many</p>
+                  <div class="lp-row lp-count" data-lp="count"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+                </div>
+                <div>
+                  <p class="lp-label">Isolation</p>
+                  <div class="lp-row"><span class="lp-opt">Shared checkout</span><span class="lp-opt sel">New worktree</span></div>
+                </div>
+              </div>
+              <div class="lp-foot"><span class="lp-launch" data-lp="launch">Launch 3 sessions</span></div>
+            </div>
+            <div class="lp-grid-term" data-lp="terms">
+              <div class="lp-term"><div class="lp-term-head"><img src="assets/icons/claude-code.svg" alt="" />Claude Code<span class="lp-state" data-s="idle"><i></i><em>Starting</em></span></div><div class="lp-term-body"><p>worktree agent/1/checkout</p></div></div>
+              <div class="lp-term"><div class="lp-term-head"><img src="assets/icons/codex.svg" alt="" />Codex<span class="lp-state" data-s="idle"><i></i><em>Starting</em></span></div><div class="lp-term-body"><p>worktree agent/2/checkout</p></div></div>
+              <div class="lp-term"><div class="lp-term-head"><img src="assets/icons/claude-code.svg" alt="" />Claude Code<span class="lp-state" data-s="idle"><i></i><em>Starting</em></span></div><div class="lp-term-body"><p>worktree agent/3/checkout</p></div></div>
+            </div>
+          </div>
+          <div class="lp-side">
+            <article class="lp-point reveal">
+              <h3>Install without leaving Bench</h3>
+              <p>Claude Code, Codex, Aider, OpenCode and Gemini CLI install for your Windows user from the launch pad, with progress shown on the button. Other tools show where to get them, and Bench finds them once they are installed.</p>
+            </article>
+            <article class="lp-point reveal" style="--i:1">
+              <h3>Every session in its own worktree</h3>
+              <p>With New worktree, each session gets its own Git worktree, so agents working in parallel never edit the same files.</p>
+            </article>
+            <article class="lp-point reveal" style="--i:2">
+              <h3>See which one needs you</h3>
+              <p>Each terminal shows whether it is starting, working, waiting for you or done, and the Dashboard sorts them the same way.</p>
+            </article>
+          </div>
+        </div>
+        <p class="demo-cap">Sample session. The launch pad and states match Kelvra Bench; the terminals are illustrative.</p>
+
+        <div class="lp-grid lp-grid-flip" style="margin-top:var(--s-20)">
+          <div class="lp-side">
+            <article class="lp-point reveal">
+              <p class="eyebrow">Accounts</p>
+              <h3 class="lp-h">When a plan runs out, the next account takes over.</h3>
+              <p>Add several accounts for Claude Code, Codex or Antigravity. With auto-switch on, when the default account reaches its limit, Bench makes the next one the default and tells you.</p>
+            </article>
+            <article class="lp-point reveal" style="--i:1">
+              <h3>What happens to running terminals</h3>
+              <p>Claude Code terminals carry on with the same conversation on the new account. Terminals of other tools keep their account until you restart them, and each one gets a restart notice.</p>
+            </article>
+          </div>
+          <div class="lp-demo lp-acct reveal" data-account-demo aria-hidden="true">
+            <div class="lp-acct-bar">
+              <img src="assets/icons/claude-code.svg" alt="" /><b>Claude Code</b>
+              <span class="lp-meter"><span class="lp-meter-fill" data-a="fill"></span></span>
+              <span class="lp-acct-pct" data-a="pct">82%</span>
+            </div>
+            <div class="lp-acct-list">
+              <div class="lp-acct-row" data-a="row-a"><span class="lp-av">A</span><div><b>Account A</b><small>Default</small></div><span class="lp-state" data-s="working"><i></i><em>In use</em></span></div>
+              <div class="lp-acct-row" data-a="row-b"><span class="lp-av">B</span><div><b>Account B</b><small>Ready</small></div><span class="lp-state" data-s="idle"><i></i><em>Waiting</em></span></div>
+            </div>
+            <div class="lp-toast" data-a="toast"><b>Switched to Account B</b><span>Account A reached its five-hour limit. Claude Code terminals continue on Account B.</span></div>
+          </div>
+        </div>
+        <p class="demo-cap">Sample accounts. The switch follows the rules Kelvra Bench applies today.</p>
       </div>
     </section>
 

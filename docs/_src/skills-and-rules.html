@@ -1,0 +1,20 @@
+<h2>Skills</h2>
+<p>A skill is a folder with a <code>SKILL.md</code> file that teaches an agent how to do one kind of task. Open the <strong>Skills</strong> library in Settings to see them.</p>
+<ul>
+  <li><strong>Required</strong> skills always apply.</li>
+  <li>Other skills load only when a task needs them, so they do not crowd the agent's context.</li>
+  <li>Skills can also be used as slash commands. Only the exact name runs a command; a misspelling never runs anything.</li>
+</ul>
+
+<h3>Add a skill</h3>
+<p>Add a skill from a folder or from GitHub. Bench shows what will change before it imports, keeps every file inside the skill's folder, and keeps imported scripts inert until you review them. Discovered skills are listings only, until you import them.</p>
+
+<h2>Rules</h2>
+<p>Rules are the standing instructions a terminal receives. Bench shows exactly which rules a terminal gets and where each one comes from.</p>
+<p>Rules apply in this order, with the later ones taking priority:</p>
+<ol class="docs-steps">
+  <li>Global rules.</li>
+  <li>Rules for the workspace.</li>
+  <li>Rules in the nearest folder.</li>
+</ol>
+<p>Bench reads <code>AGENTS.md</code> and steering files in the repository. When two rules conflict, Bench names the one that wins.</p>

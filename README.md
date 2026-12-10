@@ -29,6 +29,16 @@ The marketing site for Kelvra Bench and the tools around it. Plain HTML, CSS and
 
 Only describe what the products do today and what their tests cover. `.github/scripts/check_site.py` fails the build if a removed claim comes back (for example SLSA Level 3, Cosign, air-gap, macOS or Linux downloads), if a link or asset is broken, if an emoji appears, or if a native tooltip or form control is used.
 
+## Docs
+
+`docs/` holds the documentation as normal pages of the site, with the same menu, footer and styles (`css/docs.css`, `js/docs.js`). Each page's content is a fragment in `docs/_src/<page>.html`. After editing one, rebuild the pages, the sidebar and the search index:
+
+```bash
+python .github/scripts/build_docs.py
+```
+
+The sidebar order and categories are the `NAV` list at the top of that script. The build stops if a fragment contains anything that looks private (a personal folder path, an e-mail address, a key or a token), and `check_site.py` checks the same on every page. Features that are not finished carry a status label on their page.
+
 ## Local preview
 
 ```bash

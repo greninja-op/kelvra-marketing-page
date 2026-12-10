@@ -1,0 +1,40 @@
+<h2>An agent install shows Retry</h2>
+<p>The installer failed. Hover <strong>Retry</strong> to read the installer's last lines.</p>
+<ul>
+  <li><strong>Node.js is not installed (npm was not found)</strong>: install <a href="https://nodejs.org/">Node.js</a>, then select Retry.</li>
+  <li><strong>A download or network error</strong>: check your connection, proxy or firewall, then select Retry.</li>
+</ul>
+
+<h2>An agent install shows Check again</h2>
+<p>The agent installed, but this Bench started before the new command was on your <code>PATH</code>. Restart Bench.</p>
+
+<h2>An agent is installed but not listed</h2>
+<p>Bench looks for the agent's command on your <code>PATH</code>. Open a new PowerShell window and run the command, for example:</p>
+<pre><code>claude --version</code></pre>
+<p>If Windows cannot find it, add the program's install folder to your user <code>PATH</code> and restart Bench.</p>
+
+<h2>Launch reads Pick a folder</h2>
+<p>The workspace is a title with no folders. Select <strong>Add a folder</strong>.</p>
+
+<h2>Launch reads Install to launch</h2>
+<p>The selected agent is not installed. Install it, or pick another agent.</p>
+
+<h2>New worktree does not start</h2>
+<p>The folder must be a Git repository with at least one commit, and Git must be installed. Run <code>git init</code> and make a first commit, or choose <strong>Shared checkout</strong>.</p>
+
+<h2>Space mode says Space is not answering</h2>
+<p>Kelvra Space is not running on port 8090. Start it; see <a href="space.html">Space</a>.</p>
+
+<h2>A phone does not show in the devices panel</h2>
+<ul>
+  <li>USB debugging is on, and you allowed this computer on the phone.</li>
+  <li>The USB mode is <strong>File transfer</strong>, not charging only.</li>
+  <li>Device Manager shows no warning for the phone. If it does, install the phone maker's USB driver.</li>
+</ul>
+<p>See <a href="devices.html">Phones and emulators</a>.</p>
+
+<h2>An emulator does not start</h2>
+<p>Bench names the missing part: the emulator package, the command-line tools or a system image. It also refuses to start one when free memory, disk space or CPU is too low. Close other programs and try again.</p>
+
+<h2>Bench does not start</h2>
+<p>Another copy may still be running, or port 8099 is in use. Close the other copy in Task Manager and start Bench again.</p>

@@ -1,0 +1,22 @@
+<h2>Ports</h2>
+<p>Every Kelvra service listens on this computer only (<code>127.0.0.1</code>).</p>
+<table>
+  <thead><tr><th>Service</th><th>Address</th></tr></thead>
+  <tbody>
+    <tr><td>Kelvra Bench</td><td><code>http://127.0.0.1:8099</code></td></tr>
+    <tr><td>Kelvra Space</td><td><code>http://127.0.0.1:8090</code></td></tr>
+  </tbody>
+</table>
+<p>If a port is already in use, the service cannot start. Close the program that uses it, or the earlier copy of the service, and start it again.</p>
+
+<h2>Files</h2>
+<table>
+  <thead><tr><th>What</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Space index</td><td><code>%LOCALAPPDATA%\Kelvra Space</code>, or the folder given with <code>--data-dir</code></td></tr>
+    <tr><td>Harnesses installed with npm</td><td><code>%APPDATA%\npm</code></td></tr>
+    <tr><td>Artifacts made in Chat</td><td><code>&lt;workspace&gt;\.kelvra\artifacts</code></td></tr>
+    <tr><td>Git worktrees for sessions</td><td><code>&lt;workspace&gt;\.kelvra-worktrees</code></td></tr>
+  </tbody>
+</table>
+<p><code>&lt;workspace&gt;</code> is the project folder you added to the workspace. Add <code>.kelvra/</code> and <code>.kelvra-worktrees/</code> to your <code>.gitignore</code> if you do not want them in your repository.</p>
